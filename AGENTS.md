@@ -10,4 +10,6 @@
 - 可用脚本 `tools/regenerate_lab_extra_doc_1125.js` 从 doc 重新生成并自动更新 `index.html`：
   - `node tools/regenerate_lab_extra_doc_1125.js`（仅统计题目数量）
   - `node tools/regenerate_lab_extra_doc_1125.js --update`（写回更新 `index.html`）
+- 中医骨伤科学刷题页 `gushang.html`（2026-11-27）：独立页面与样式，不复用 `index.html` 的旧界面；题库来自本地 `中医骨伤科学-作业与考试.json`（含个人作答记录与课程链接，**不提交**），用 `conda run -n base python tools/build_gushang_data.py --update` 写回 `<script id="quiz-data">`，只保留题干/选项/参考答案。同名 PDF 是该 JSON 的导出物，第九章只收 2 题，不作数据源。进度存于 localStorage 键 `gushang-quiz:progress:v1`，题目 id 形如 `c2s3q1`（章-节-题），改动题序会影响已存进度。
+- GitHub 仓库已改名为 `Proton1917/pathology-quiz`（旧地址自动跳转），Pages 由 `main` 根目录发布。
 - Codex 沙箱内无法写入 `.git/`（无法 `git add/commit`），提交与推送需在本机终端执行。

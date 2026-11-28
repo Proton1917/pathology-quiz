@@ -14,6 +14,8 @@
 
 ## 目录
 - `index.html`：主页面与题库数据（嵌入式 JSON）。
+- `gushang.html`：中医骨伤科学刷题页（160 道选择题 + 3 道主观题，适配手机，在线地址 https://proton1917.github.io/pathology-quiz/gushang.html ）。
+- `tools/build_gushang_data.py`：从 `中医骨伤科学-作业与考试.json` 重新生成 `gushang.html` 内嵌题库（`--update` 写回）。
 - `P22ILFf.md`：实验诊断单元测试题源文件。
 - `index.html.broken`：先前出问题的备份（可忽略）。
 

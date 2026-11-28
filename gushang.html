@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111614" media="(prefers-color-scheme: dark)" />
+  <title>中医骨伤科学 · 刷题</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --surface-2: #faf8f4;
+      --surface-3: #f1ede5;
+      --border: #e6e0d4;
+      --border-strong: #d6cebf;
+      --text: #1c2220;
+      --text-2: #535d58;
+      --text-3: #87908b;
+      --accent: #1d6b58;
+      --accent-hover: #175747;
+      --accent-soft: #e2efe9;
+      --accent-ink: #ffffff;
+      --ok: #1d7a4b;
+      --ok-soft: #e3f2e9;
+      --bad: #bf3f2b;
+      --bad-soft: #fbe8e3;
+      --shadow-sm: 0 1px 2px rgba(28, 34, 32, 0.05);
+      --shadow-md: 0 8px 28px rgba(28, 34, 32, 0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --header-h: 64px;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111614;
+        --surface: #181e1c;
+        --surface-2: #1d2421;
+        --surface-3: #232b28;
+        --border: #2b3431;
+        --border-strong: #3a4541;
+        --text: #e7ece9;
+        --text-2: #a8b2ad;
+        --text-3: #7b8681;
+        --accent: #5bbd9d;
+        --accent-hover: #74cbae;
+        --accent-soft: rgba(91, 189, 157, 0.14);
+        --accent-ink: #0c1d17;
+        --ok: #50c48a;
+        --ok-soft: rgba(80, 196, 138, 0.14);
+        --bad: #ef7c66;
+        --bad-soft: rgba(239, 124, 102, 0.14);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.drawer-open { overflow: hidden; }
+    button { font: inherit; color: inherit; }
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    svg { flex-shrink: 0; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Header ---------- */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub { margin: 0; font-size: 0.8rem; color: var(--text-3); line-height: 1.3; }
+    .header-stats {
+      display: flex; align-items: baseline; gap: 6px;
+      font-size: 0.85rem; color: var(--text-2);
+      white-space: nowrap;
+    }
+    .header-stats strong { font-size: 1rem; color: var(--text); font-weight: 600; }
+    .header-stats .sep { color: var(--border-strong); margin: 0 4px; }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--text-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .segmented button[aria-checked="true"] {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .progress-track { height: 3px; background: transparent; }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    /* ---------- Shell ---------- */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3vw, 32px) 0;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* ---------- Sidebar / drawer ---------- */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      max-height: calc(100vh - var(--header-h) - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sidebar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px 10px;
+    }
+    .sidebar-head h2 {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+    .drawer-close { display: none; }
+    .toc { overflow-y: auto; padding: 0 10px 10px; overscroll-behavior: contain; }
+    .toc-item {
+      width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-2);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .toc-item:hover { background: var(--surface-2); color: var(--text); }
+    .toc-item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .toc-item .toc-label { flex: 1; min-width: 0; }
+    .toc-item .toc-count { font-size: 0.78rem; color: var(--text-3); font-weight: 400; }
+    .toc-item[aria-current="true"] .toc-count { color: var(--accent); }
+    .toc-all { margin-bottom: 4px; font-weight: 600; color: var(--text); }
+    .toc-chapter {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .toc-section { padding-left: 22px; font-size: 0.86rem; position: relative; }
+    .toc-dot {
+      position: absolute; left: 10px; top: 50%;
+      width: 6px; height: 6px; margin-top: -3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .toc-dot.partial { background: var(--accent); opacity: 0.5; }
+    .toc-dot.done { background: var(--ok); }
+    .toc-dot.open { background: transparent; border: 1.5px solid var(--text-3); }
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-3);
+    }
+    .link-btn {
+      border: 0; background: transparent; padding: 6px 4px;
+      color: var(--text-3); font-size: 0.8rem; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .link-btn:hover { color: var(--bad); }
+    .backdrop {
+      position: fixed; inset: 0;
+      background: rgba(10, 14, 12, 0.42);
+      z-index: 40;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* ---------- Main ---------- */
+    .main { min-width: 0; max-width: 780px; width: 100%; }
+    .scope-card {
+      padding: 4px 2px 18px;
+    }
+    .scope-crumb { font-size: 0.82rem; color: var(--text-3); margin: 0 0 4px; }
+    .scope-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .scope-meta {
+      margin: 8px 0 0;
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
+      font-size: 0.86rem; color: var(--text-2);
+    }
+    .scope-meta .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .scope-meta .chip i {
+      width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+    }
+    .retry-banner {
+      margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+    .score-card {
+      margin-top: 16px;
+      display: flex; align-items: center; gap: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .score-ring { width: 64px; height: 64px; flex-shrink: 0; }
+    .score-ring circle { fill: none; stroke-width: 7; }
+    .score-ring .ring-bg { stroke: var(--surface-3); }
+    .score-ring .ring-fg { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.6s ease; }
+    .score-ring text { font-size: 15px; font-weight: 700; fill: var(--text); font-family: var(--sans); }
+    .score-text strong { display: block; font-size: 1.1rem; }
+    .score-text span { font-size: 0.86rem; color: var(--text-2); }
+
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin: 28px 2px 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head:first-child { margin-top: 4px; }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .sec-head .sec-chapter { display: block; font-family: var(--sans); font-size: 0.78rem; font-weight: 400; color: var(--text-3); margin-bottom: 2px; }
+    .sec-head .sec-count { font-size: 0.8rem; color: var(--text-3); white-space: nowrap; }
+
+    /* ---------- Question card ---------- */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+    .q-no {
+      flex-shrink: 0;
+      min-width: 28px; height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      background: var(--surface-3);
+      color: var(--text-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .q-card.is-correct .q-no { background: var(--ok-soft); color: var(--ok); }
+    .q-card.is-wrong .q-no { background: var(--bad-soft); color: var(--bad); }
+    .q-stem { margin: 0; font-size: 1.02rem; line-height: 1.7; font-weight: 500; }
+    .q-options { display: grid; gap: 8px; }
+    .opt {
+      width: 100%;
+      display: flex; align-items: flex-start; gap: 12px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.55;
+      transition: border-color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt:hover { border-color: var(--border-strong); }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+    }
+    .opt-text { flex: 1; padding-top: 1px; }
+    .opt-mark { flex-shrink: 0; width: 20px; height: 26px; display: grid; place-items: center; }
+    .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt.selected .opt-letter { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .opt.right { border-color: var(--ok); background: var(--ok-soft); }
+    .opt.right .opt-letter { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .opt.wrong .opt-letter { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+    .opt.key { border-color: var(--ok); border-style: dashed; }
+    .opt.key .opt-letter { border-color: var(--ok); color: var(--ok); }
+    .opt.right .opt-mark { color: var(--ok); }
+    .opt.wrong .opt-mark { color: var(--bad); }
+    .opt.key .opt-mark { color: var(--ok); }
+    .q-feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.bad { color: var(--bad); }
+    .q-feedback[hidden] { display: none; }
+
+    /* open questions */
+    .open-note { margin: -6px 0 12px 40px; font-size: 0.82rem; color: var(--text-3); }
+    .open-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .open-list li {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      line-height: 1.7;
+    }
+    .reveal-btn {
+      margin-top: 14px;
+    }
+    .open-answer { margin-top: 14px; display: grid; gap: 10px; }
+    .open-answer[hidden] { display: none; }
+    .open-answer p {
+      margin: 0;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 0.85rem; }
+
+    /* ---------- Action bar ---------- */
+    .action-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      margin: 8px -4px 0;
+      padding: 12px 4px calc(16px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 70%, transparent);
+    }
+    .action-inner {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 10px 10px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .action-info { flex: 1; min-width: 0; font-size: 0.88rem; color: var(--text-2); line-height: 1.35; }
+    .action-info strong { color: var(--text); font-weight: 600; }
+    .action-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+    .empty { text-align: center; color: var(--text-3); padding: 48px 0; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 900px) {
+      :root { --radius: 14px; }
+      .header-inner { flex-wrap: wrap; gap: 10px 12px; padding-top: 10px; padding-bottom: 10px; }
+      .icon-btn { display: inline-flex; }
+      .brand-mark { display: none; }
+      .brand { flex: 1 1 calc(100% - 56px); }
+      .brand-title { font-size: 1.05rem; }
+      .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-stats { order: 3; flex: 1; font-size: 0.8rem; }
+      .segmented { order: 4; }
+      .segmented button { padding: 5px 12px; font-size: 0.82rem; }
+      .shell { display: block; padding-top: 16px; }
+      .sidebar {
+        position: fixed;
+        top: 0; bottom: 0; left: 0;
+        width: min(86vw, 340px);
+        max-height: none;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        border-left: 0;
+        z-index: 50;
+        transform: translateX(-102%);
+        transition: transform 0.25s ease;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: var(--shadow-md);
+      }
+      body.drawer-open .sidebar { transform: none; }
+      body.drawer-open .backdrop { opacity: 1; pointer-events: auto; }
+      .drawer-close { display: inline-flex; width: 34px; height: 34px; }
+      .toc-item { padding: 10px; }
+      .toc-item.toc-section { padding-left: 24px; }
+      .q-card { padding: 16px 14px 14px; }
+      .q-head { gap: 10px; }
+      .q-stem { font-size: 1rem; }
+      .opt { padding: 11px 12px; gap: 10px; }
+      .open-note { margin-left: 38px; }
+      .action-inner { padding: 8px 8px 8px 14px; gap: 8px; }
+      .action-info { font-size: 0.82rem; }
+      .btn { padding: 0 13px; }
+    }
+    @media (max-width: 420px) {
+      .header-stats .hide-xs { display: none; }
+    }
+    @media (max-width: 360px) {
+      .action-buttons .btn-secondary-xs { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <button class="icon-btn" id="openDrawer" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">骨</div>
+        <div class="brand-text">
+          <h1 class="brand-title">中医骨伤科学</h1>
+          <p class="brand-sub" id="brandSub"></p>
+        </div>
+      </div>
+      <div class="header-stats num" id="headerStats"></div>
+      <div class="segmented" role="radiogroup" aria-label="练习模式">
+        <button type="button" role="radio" data-mode="instant" aria-checked="true">即时验证</button>
+        <button type="button" role="radio" data-mode="exam" aria-checked="false">测试模式</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="目录">
+      <div class="sidebar-head">
+        <h2>目录</h2>
+        <button class="icon-btn drawer-close" id="closeDrawer" type="button" aria-label="关闭目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="toc" id="toc"></nav>
+      <div class="sidebar-foot">
+        <span>进度自动保存在本机</span>
+        <button class="link-btn" id="clearAll" type="button">清除记录</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="scope-card" id="scopeCard"></section>
+      <div id="questions"></div>
+      <div class="action-bar" id="actionBar">
+        <div class="action-inner">
+          <div class="action-info num" id="actionInfo"></div>
+          <div class="action-buttons" id="actionButtons"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <script type="application/json" id="quiz-data">{"course":"中医骨伤科学","chapters":[{"title":"第一章 骨伤科基本知识","sections":[{"id":"c1s1","title":"第一节 骨伤科那些事","questions":[{"prompt":"“靠椅背式”肩关节脱位整复法的首创者是（ ）","options":[{"label":"A","text":"巢元方"},{"label":"B","text":"蔺道人"},{"label":"C","text":"孙思邈"},{"label":"D","text":"葛洪"},{"label":"E","text":"王焘"}],"answer":"B","id":"c1s1q1"},{"prompt":"“骨若全断，动则辘辘有声，如骨损未断，动则无声”的判断首见于（ ）","options":[{"label":"A","text":"《伤科大成》"},{"label":"B","text":"《伤科补要》"},{"label":"C","text":"《救伤秘旨》"},{"label":"D","text":"《伤科汇纂》"},{"label":"E","text":"《医林改错》"}],"answer":"B","id":"c1s1q2"},{"prompt":"首先提出的肱骨骨折分离移位不易愈合的观点是（ ）","options":[{"label":"A","text":"《伤科汇纂》"},{"label":"B","text":"《医宗金鉴》"},{"label":"C","text":"《伤科补要》"},{"label":"D","text":"《正体类要》"},{"label":"E","text":"《仙授理伤续断秘方》"}],"answer":"A","id":"c1s1q3"},{"prompt":"下列何部著作记载了用骨擦音作为骨折检查的方法","options":[{"label":"A","text":"《金疮秘传禁方》"},{"label":"B","text":"《世医得效方》"},{"label":"C","text":"《伤科大成》"},{"label":"D","text":"《肘后备急方》"},{"label":"E","text":"《仙授理伤续断秘方》"}],"answer":"A","id":"c1s1q4"},{"prompt":"“将掌向上，医者用手撙损动处，将掌曲向外捺令平正”（《正体类要》），在这段文字中其描述的手法是用来治疗","options":[{"label":"A","text":"腕舟骨骨折"},{"label":"B","text":"屈曲型肱骨髁上骨折"},{"label":"C","text":"屈曲型肱骨外科颈骨折"},{"label":"D","text":"伸直型桡骨远端骨折"},{"label":"E","text":"屈曲型桡骨远端骨折"}],"answer":"D","id":"c1s1q5"}]},{"id":"c1s2","title":"第二节 中药就像是地里长出来的音乐","questions":[{"prompt":"牡蛎的归经是（ ）","options":[{"label":"A","text":"心经、肝经"},{"label":"B","text":"脾经、胃经"},{"label":"C","text":"肝经、肾经"},{"label":"D","text":"肺经、肝经"},{"label":"E","text":"心经、肾经"}],"answer":"C","id":"c1s2q1"},{"prompt":"中药“十八反”中甘草反甘遂、（ ）、海藻、芫花（ ）","options":[{"label":"A","text":"人参"},{"label":"B","text":"贝母"},{"label":"C","text":"半夏"},{"label":"D","text":"大戟"},{"label":"E","text":"吴茱萸"}],"answer":"D","id":"c1s2q2"},{"prompt":"骨碎补的功效是（ ）","options":[{"label":"A","text":"活血续伤，通经活络"},{"label":"B","text":"活血止痛，舒经通络，祛风除湿"},{"label":"C","text":"破血逐瘀，散结消肿"},{"label":"D","text":"散瘀止痛，接骨疗伤"},{"label":"E","text":"活血续伤，补肾强骨"}],"answer":"E","id":"c1s2q3"},{"prompt":"狗脊的功效是","options":[{"label":"A","text":"祛风湿，通络止痛"},{"label":"B","text":"祛风湿，补肝肾，强腰膝"},{"label":"C","text":"祛风湿，利关节，解毒"},{"label":"D","text":"化瘀止血，理气止痛"},{"label":"E","text":"清热化痰，消痈散结"}],"answer":"B","id":"c1s2q4"},{"prompt":"骨伤科用于治以“散瘀止痛，接骨疗伤”功效的中药是","options":[{"label":"A","text":"斑蝥"},{"label":"B","text":"穿山甲"},{"label":"C","text":"骨碎补"},{"label":"D","text":"自然铜"},{"label":"E","text":"刘寄奴"}],"answer":"D","id":"c1s2q5"}]}]},{"title":"第二章 骨伤科基本功","sections":[{"id":"c2s1","title":"第二节 快捷实用的理筋手法","questions":[{"prompt":"在伤科手法中，下列哪一项不属于探查诊断类手法（ ）","options":[{"label":"A","text":"按"},{"label":"B","text":"按揉"},{"label":"C","text":"按拨"},{"label":"D","text":"㨰"},{"label":"E","text":"推"}],"answer":"D","id":"c2s1q1"},{"prompt":"在伤科手法中，下列哪一项不属于松解理筋类手法（ ）","options":[{"label":"A","text":"按法"},{"label":"B","text":"拔伸法"},{"label":"C","text":"揉法"},{"label":"D","text":"拨法"},{"label":"E","text":"推法"}],"answer":"B","id":"c2s1q2"},{"prompt":"下列属于整复合缝类的伤科手法是（ ）","options":[{"label":"A","text":"揉法"},{"label":"B","text":"拨法"},{"label":"C","text":"旋转法"},{"label":"D","text":"推法"},{"label":"E","text":"按法"}],"answer":"C","id":"c2s1q3"},{"prompt":"在石氏伤科十二手法中，用于骨折复位的手法是","options":[{"label":"A","text":"拽搦端提"},{"label":"B","text":"按揉摇转"},{"label":"C","text":"推拿按摩"},{"label":"D","text":"拔伸捺正"},{"label":"E","text":"摸接按揉"}],"answer":"D","id":"c2s1q4"},{"prompt":"在石氏伤科十二手法中，不用于筋伤的手法是","options":[{"label":"A","text":"拽"},{"label":"B","text":"按"},{"label":"C","text":"揉"},{"label":"D","text":"摇"},{"label":"E","text":"转"}],"answer":"A","id":"c2s1q5"}]},{"id":"c2s2","title":"第三节 脊椎整复合缝手法","questions":[{"prompt":"在脊柱整复合缝手法中，仰卧位拔伸整复手法可用于调整（ ）","options":[{"label":"A","text":"下段颈椎、上段胸椎"},{"label":"B","text":"中段颈椎"},{"label":"C","text":"中、下段颈椎"},{"label":"D","text":"下段胸椎、腰椎、骶髂关节"},{"label":"E","text":"颈、胸、腰椎"}],"answer":"C","id":"c2s2q1"},{"prompt":"在脊柱整复合缝手法中，坐位定位定向扳法可用于调整（ ）","options":[{"label":"A","text":"下段颈椎、上段胸椎"},{"label":"B","text":"中段颈椎"},{"label":"C","text":"中、下段颈椎"},{"label":"D","text":"下段胸椎、腰椎、骶髂关节"},{"label":"E","text":"颈、胸、腰椎"}],"answer":"E","id":"c2s2q2"},{"prompt":"对于调整下段胸椎、腰椎、骶髂关节，一般可用哪种脊柱整复合缝手法（ ）","options":[{"label":"A","text":"侧卧位定位斜扳法"},{"label":"B","text":"坐位胸抵端提法"},{"label":"C","text":"坐位定位定向扳法"},{"label":"D","text":"仰卧位旋转扳法"},{"label":"E","text":"俯卧位旋转扳法"}],"answer":"A","id":"c2s2q3"},{"prompt":"下列哪项不是脊柱整复合缝手法的禁忌症","options":[{"label":"A","text":"骨肿瘤"},{"label":"B","text":"颈椎间盘突出症"},{"label":"C","text":"骨结核"},{"label":"D","text":"孕妇"},{"label":"E","text":"严重的骨质疏松"}],"answer":"B","id":"c2s2q4"},{"prompt":"下列哪项不是脊柱整复合缝手法的适应症","options":[{"label":"A","text":"颈椎病"},{"label":"B","text":"腰椎间盘突出症"},{"label":"C","text":"腰痛"},{"label":"D","text":"脊椎病引起的高血压"},{"label":"E","text":"骨结核"}],"answer":"E","id":"c2s2q5"}]},{"id":"c2s3","title":"第四节 脊柱筋出槽骨错缝的临床评估","questions":[{"prompt":"下列哪一项不是脊柱筋出槽骨错缝定性评估的必备标准（ ）","options":[{"label":"A","text":"疼痛"},{"label":"B","text":"颈部活动不利"},{"label":"C","text":"压痛"},{"label":"D","text":"肿胀"},{"label":"E","text":"关节触诊终末感增强"}],"answer":"D","id":"c2s3q1"},{"prompt":"下列哪一项不是颈椎上段（寰枢关节及第2、3颈椎）筋出槽骨错缝的定位评估标准（ ）","options":[{"label":"A","text":"下半身瘫痪"},{"label":"B","text":"症状以颈枕和头面部为主"},{"label":"C","text":"颈部旋转不利"},{"label":"D","text":"触诊相应部位（寰枢关节及第2、3颈椎）可见压痛和关节终末感增强"},{"label":"E","text":"影像学检查相应部位（寰枢关节及第2、3颈椎）至少1项异常"}],"answer":"A","id":"c2s3q2"},{"prompt":"下列哪一项不是颈椎中段（第3-5颈椎）筋出槽骨错缝的定位评估标准（ ）","options":[{"label":"A","text":"多见颈部侧屈、旋转、屈伸不利"},{"label":"B","text":"症状以颈肩背部疼痛、上肢及手部为主"},{"label":"C","text":"症状以颈枕和头面部为主"},{"label":"D","text":"触诊相应部位（第3-5颈椎）可见压痛和关节终末感增强"},{"label":"E","text":"影像学检查相应部位（第3-5颈椎）至少1项异常"}],"answer":"C","id":"c2s3q3"},{"prompt":"下列哪一项不是腰椎筋出槽骨错缝的定位评估标准","options":[{"label":"A","text":"症状以腰骶、腰臀、腰腿部疼痛为主"},{"label":"B","text":"双下肢瘫痪"},{"label":"C","text":"可见腰椎不利，咳嗽加剧"},{"label":"D","text":"触诊棘突旁（第3-5腰椎常见）可见压痛"},{"label":"E","text":"影像学检查相应部位可见异常"}],"answer":"B","id":"c2s3q4"},{"prompt":"筋出槽骨错缝诊断评估体系有关节活动度、影像学，触诊以及","options":[{"label":"A","text":"实验室检查"},{"label":"B","text":"望诊"},{"label":"C","text":"听诊"},{"label":"D","text":"叩诊"},{"label":"E","text":"症状、体征"}],"answer":"E","id":"c2s3q5"}]},{"id":"c2s4","title":"第五节 摸法的诀窍","questions":[{"prompt":"摸诊是伤科诊断中重要的方法之一，一般最先使用的是","options":[{"label":"A","text":"挤压法"},{"label":"B","text":"屈伸法"},{"label":"C","text":"触摸法"},{"label":"D","text":"叩击法"},{"label":"E","text":"旋转法"}],"answer":"C","id":"c2s4q1"},{"prompt":"检查局部皮温是否升高，检查方法是","options":[{"label":"A","text":"整个手掌触摸"},{"label":"B","text":"第2-4指远节指腹触摸"},{"label":"C","text":"手掌心触摸"},{"label":"D","text":"第2-4指背侧触摸"},{"label":"E","text":"第二指远节指腹触摸"}],"answer":"D","id":"c2s4q2"},{"prompt":"“以手扪之，自悉其情”出自那本专著","options":[{"label":"A","text":"《医宗金鉴》"},{"label":"B","text":"《伤寒论》"},{"label":"C","text":"《肘后备急方》"},{"label":"D","text":"《备急千金要方》"},{"label":"E","text":"《圣济总录》"}],"answer":"A","id":"c2s4q3"},{"prompt":"除了以下哪项之外都是摸法的用途","options":[{"label":"A","text":"摸肿块"},{"label":"B","text":"摸压痛"},{"label":"C","text":"摸肤温"},{"label":"D","text":"摸椎间盘突出"},{"label":"E","text":"摸弹性固定"}],"answer":"D","id":"c2s4q4"},{"prompt":"下列哪项不宜局部过多运用挤压法检查","options":[{"label":"A","text":"肋骨骨折"},{"label":"B","text":"骨盆骨折"},{"label":"C","text":"四肢骨折"},{"label":"D","text":"软组织挫伤"},{"label":"E","text":"骨肿瘤"}],"answer":"E","id":"c2s4q5"}]},{"id":"c2s5","title":"第六节 颈项部触诊","questions":[{"prompt":"大椎穴的定位为（ ）","options":[{"label":"A","text":"第4颈椎棘突下"},{"label":"B","text":"第5颈椎棘突下"},{"label":"C","text":"第6颈椎棘突下"},{"label":"D","text":"第7颈椎棘突下"},{"label":"E","text":"第1胸椎棘突下"}],"answer":"D","id":"c2s5q1"},{"prompt":"颈部左右旋转活动的正常范围是（ ）","options":[{"label":"A","text":"20°-30°"},{"label":"B","text":"30°-40°"},{"label":"C","text":"C40°-50°"},{"label":"D","text":"50°-60°"},{"label":"E","text":"60°-70°"}],"answer":"D","id":"c2s5q2"},{"prompt":"那一型颈椎病表现为行走不稳（ ）","options":[{"label":"A","text":"神经根型"},{"label":"B","text":"脊髓型"},{"label":"C","text":"椎动脉型"},{"label":"D","text":"交感神经型"},{"label":"E","text":"颈型"}],"answer":"B","id":"c2s5q3"},{"prompt":"颈部前屈或后伸活动的正常范围是","options":[{"label":"A","text":"15°-25°"},{"label":"B","text":"25°-35°"},{"label":"C","text":"35°-45°"},{"label":"D","text":"45°-55°"},{"label":"E","text":"5°-15°"}],"answer":"C","id":"c2s5q4"},{"prompt":"椎间孔挤压试验主要用于检查","options":[{"label":"A","text":"颈椎病"},{"label":"B","text":"颈部扭挫伤"},{"label":"C","text":"颈椎关节紊乱"},{"label":"D","text":"颈肩背筋膜综合征"},{"label":"E","text":"颈椎脱位"}],"answer":"A","id":"c2s5q5"}]},{"id":"c2s6","title":"第八节 腰骶部触诊","questions":[{"prompt":"腰部屈伸活动的正常范围（ ）","options":[{"label":"A","text":"前屈40°，后伸10°"},{"label":"B","text":"前屈50°，后伸20°"},{"label":"C","text":"前屈90°，后伸30°"},{"label":"D","text":"前屈80°，后伸30°"},{"label":"E","text":"前屈70°，后伸20°"}],"answer":"C","id":"c2s6q1"},{"prompt":"腰部平直发僵，多见于（ ）","options":[{"label":"A","text":"椎体压缩骨折"},{"label":"B","text":"椎体滑脱"},{"label":"C","text":"腰椎管狭窄"},{"label":"D","text":"腰椎横突骨折"},{"label":"E","text":"腰椎小关节紊乱"}],"answer":"C","id":"c2s6q2"},{"prompt":"两侧髂嵴连线与第几腰椎棘突在同一水平（ ）","options":[{"label":"A","text":"第1腰椎"},{"label":"B","text":"第2腰椎"},{"label":"C","text":"第3腰椎"},{"label":"D","text":"第4腰椎"},{"label":"E","text":"第5腰椎"}],"answer":"D","id":"c2s6q3"},{"prompt":"两侧耻骨间压痛、有间隙，多为","options":[{"label":"A","text":"骶髂关节炎"},{"label":"B","text":"骨盆环骨折"},{"label":"C","text":"坐骨支骨折"},{"label":"D","text":"耻骨联合分离"},{"label":"E","text":"耻骨联合软骨炎"}],"answer":"D","id":"c2s6q4"},{"prompt":"腰椎压痛不明显，叩痛阳性，可以为","options":[{"label":"A","text":"腰椎棘突骨折"},{"label":"B","text":"棘间韧带断裂"},{"label":"C","text":"椎体肿瘤"},{"label":"D","text":"腰椎滑脱"},{"label":"E","text":"椎体骨折"}],"answer":"C","id":"c2s6q5"}]},{"id":"c2s7","title":"第九节 骨伤科专科体格检查（一）","questions":[{"prompt":"椎间孔挤压试验在哪种类型的颈椎病中表现为阳性（ ）","options":[{"label":"A","text":"神经根型"},{"label":"B","text":"脊髓型"},{"label":"C","text":"椎动脉型"},{"label":"D","text":"交感神经型"},{"label":"E","text":"颈型"}],"answer":"A","id":"c2s7q1"},{"prompt":"医生用双手扶住两侧髂前上棘相对用力的检查方法称为（ ）","options":[{"label":"A","text":"斜扳试验"},{"label":"B","text":"床边试验"},{"label":"C","text":"骨盆分离试验"},{"label":"D","text":"骨盆挤压试验"},{"label":"E","text":"4字试验"}],"answer":"D","id":"c2s7q2"},{"prompt":"床边试验，4字试验主要用于检查（ ）","options":[{"label":"A","text":"骨盆骨折"},{"label":"B","text":"骶髂关节疾病"},{"label":"C","text":"耻骨骨折"},{"label":"D","text":"腰椎骨折"},{"label":"E","text":"腰肌劳损"}],"answer":"B","id":"c2s7q3"},{"prompt":"患者仰卧，患腿屈曲，将足架在健腿膝关节上，医生用手按压患腿膝部的检查方法称为（ ）","options":[{"label":"A","text":"斜扳试验"},{"label":"B","text":"床边试验"},{"label":"C","text":"骨盆分离试验"},{"label":"D","text":"骨盆挤压试验"},{"label":"E","text":"4字试验"}],"answer":"E","id":"c2s7q4"},{"prompt":"胸廓挤压试验阳性多为","options":[{"label":"A","text":"气胸"},{"label":"B","text":"肝脏损伤"},{"label":"C","text":"脊柱骨折"},{"label":"D","text":"肋骨骨折"},{"label":"E","text":"肋间神经炎"}],"answer":"D","id":"c2s7q5"}]},{"id":"c2s8","title":"第十节 骨伤科专科体格检查（二）","questions":[{"prompt":"搭肩试验阳性见于（ ）","options":[{"label":"A","text":"肩关节脱位"},{"label":"B","text":"肩锁关节脱位"},{"label":"C","text":"肘关节脱位"},{"label":"D","text":"胸锁关节脱位"},{"label":"E","text":"颈1/2半脱位"}],"answer":"A","id":"c2s8q1"},{"prompt":"以腕部尺偏、挤压的动作为主要内容的试验主要用于鉴别（ ）","options":[{"label":"A","text":"桡骨远端骨折"},{"label":"B","text":"腕部扭挫伤"},{"label":"C","text":"腕部三角软骨损伤"},{"label":"D","text":"尺骨茎突骨折"},{"label":"E","text":"腕管综合征"}],"answer":"C","id":"c2s8q2"},{"prompt":"患肩外展60°-120°出现疼痛的试验，称为","options":[{"label":"A","text":"直尺试验"},{"label":"B","text":"搭肩试验"},{"label":"C","text":"落肩试验"},{"label":"D","text":"肱二头肌抗阻力试验"},{"label":"E","text":"疼痛弧试验"}],"answer":"E","id":"c2s8q3"},{"prompt":"腕伸肌紧张试验、伸肌腱牵拉试验主要用于检查","options":[{"label":"A","text":"尺骨鹰嘴滑囊炎"},{"label":"B","text":"肱骨内上髁炎"},{"label":"C","text":"肱骨外上髁炎"},{"label":"D","text":"矿工肘"},{"label":"E","text":"以上都不对"}],"answer":"C","id":"c2s8q4"},{"prompt":"前臂中立位握拳，并将拇指握于掌心，然后使腕关节尺偏，称为","options":[{"label":"A","text":"屈腕试验"},{"label":"B","text":"握拳试验"},{"label":"C","text":"叩触试验"},{"label":"D","text":"腕三角软骨挤压试验"},{"label":"E","text":"以上都不是"}],"answer":"B","id":"c2s8q5"}]},{"id":"c2s9","title":"第十一节 骨伤科专科体格检查（三）","questions":[{"prompt":"膝腱反射的传入神经为（ ）","options":[{"label":"A","text":"坐骨神经"},{"label":"B","text":"股神经"},{"label":"C","text":"胫神经"},{"label":"D","text":"腓总神经"},{"label":"E","text":"股外侧皮神经"}],"answer":"B","id":"c2s9q1"},{"prompt":"膝腱反射的中枢在（ ）","options":[{"label":"A","text":"L1-3"},{"label":"B","text":"L2-4"},{"label":"C","text":"L3-5"},{"label":"D","text":"T10-12"},{"label":"E","text":"T12-L2"}],"answer":"B","id":"c2s9q2"},{"prompt":"跟腱反射的中枢在（ ）","options":[{"label":"A","text":"L1、2"},{"label":"B","text":"L3、4"},{"label":"C","text":"L5S1"},{"label":"D","text":"S1、2"},{"label":"E","text":"S2、3"}],"answer":"D","id":"c2s9q3"},{"prompt":"麦氏试验（回旋挤压试验）主要用于检查","options":[{"label":"A","text":"膝关节腔积液"},{"label":"B","text":"髌骨损伤"},{"label":"C","text":"半月板损伤"},{"label":"D","text":"侧副韧带损伤"},{"label":"E","text":"交叉韧带损伤"}],"answer":"C","id":"c2s9q4"},{"prompt":"浮髌试验阳性见于","options":[{"label":"A","text":"膝关节腔积液"},{"label":"B","text":"髌骨软化"},{"label":"C","text":"半月板损伤"},{"label":"D","text":"侧副韧带损伤"},{"label":"E","text":"髌骨骨折"}],"answer":"A","id":"c2s9q5"}]},{"id":"c2s10","title":"第十二节 巧用垫枕做牵引","questions":[{"prompt":"垫枕法治疗颈椎病的原理是（ ）","options":[{"label":"A","text":"拉伸颈部，使颈部放松"},{"label":"B","text":"颈部垫枕仰卧，使人体舒适"},{"label":"C","text":"矫正生理弧度，自身牵引放松"},{"label":"D","text":"垫高颈部,使颈部放松舒适"},{"label":"E","text":"有助于睡眠，使人体睡时处于舒适位"}],"answer":"C","id":"c2s10q1"},{"prompt":"垫枕做牵引时，时间应控制在（ ）","options":[{"label":"A","text":"1小时以内"},{"label":"B","text":"2小时以内"},{"label":"C","text":"3小时以内"},{"label":"D","text":"4小时以内"},{"label":"E","text":"5小时以内"}],"answer":"A","id":"c2s10q2"},{"prompt":"垫枕法牵引时，材质以（ ）为宜（ ）","options":[{"label":"A","text":"大小适宜的光滑石头"},{"label":"B","text":"柔软舒适的棉花"},{"label":"C","text":"实心光滑玻璃垫"},{"label":"D","text":"毛巾、羊毛衫等"},{"label":"E","text":"木枕头"}],"answer":"D","id":"c2s10q3"},{"prompt":"垫枕法牵引治疗颈椎病时，人体应取的体位是","options":[{"label":"A","text":"俯卧位"},{"label":"B","text":"左侧卧位"},{"label":"C","text":"右侧卧位"},{"label":"D","text":"仰卧位"},{"label":"E","text":"倚靠坐位"}],"answer":"D","id":"c2s10q4"},{"prompt":"脊柱的生理弧度是","options":[{"label":"A","text":"颈椎前凸"},{"label":"B","text":"胸椎前凸"},{"label":"C","text":"腰椎后凸"},{"label":"D","text":"骶椎前凸"},{"label":"E","text":"以上都不是"}],"answer":"A","id":"c2s10q5"}]},{"id":"c2s11","title":"第十三节 练功疗法","questions":[{"prompt":"调息要求每分钟呼吸约为几次（ ）","options":[{"label":"A","text":"3-4次"},{"label":"B","text":"9-10次"},{"label":"C","text":"14-15次"},{"label":"D","text":"18-20次"},{"label":"E","text":"24-26次"}],"answer":"B","id":"c2s11q1"},{"prompt":"创立五禽戏的古代医家是（ ）","options":[{"label":"A","text":"张仲景"},{"label":"B","text":"华佗"},{"label":"C","text":"危亦林"},{"label":"D","text":"淳于意"},{"label":"E","text":"张介宾"}],"answer":"B","id":"c2s11q2"},{"prompt":"功能锻炼主要的治疗原则是（ ）","options":[{"label":"A","text":"医患合作"},{"label":"B","text":"动静结合"},{"label":"C","text":"筋骨并重"},{"label":"D","text":"内外兼治"},{"label":"E","text":"中西医结合"}],"answer":"B","id":"c2s11q3"},{"prompt":"上肢练功的主要目的是","options":[{"label":"A","text":"增加肌肉力量"},{"label":"B","text":"避免关节粘连"},{"label":"C","text":"防止肌肉萎缩"},{"label":"D","text":"恢复上肢功能"},{"label":"E","text":"增强关节功能"}],"answer":"D","id":"c2s11q4"},{"prompt":"下肢练功的主要目的是","options":[{"label":"A","text":"增加肌肉力量"},{"label":"B","text":"避免关节粘连"},{"label":"C","text":"防止肌肉萎缩"},{"label":"D","text":"恢复关节功能"},{"label":"E","text":"恢复负重和行走功能"}],"answer":"E","id":"c2s11q5"}]},{"id":"c2s12","title":"第十五节 夹板固定技术","questions":[{"prompt":"下列哪一项不是夹板固定的禁忌症（ ）","options":[{"label":"A","text":"较严重的开放性骨折"},{"label":"B","text":"难以整复的关节内骨折"},{"label":"C","text":"难以固定的骨折"},{"label":"D","text":"疼痛明显者"},{"label":"E","text":"严重肿胀或伴有张力性水泡者"}],"answer":"D","id":"c2s12q1"},{"prompt":"夹板固定一般用于（ ），防止移位（ ）","options":[{"label":"A","text":"骨折手法复位完成后"},{"label":"B","text":"肿胀的消退"},{"label":"C","text":"关节活动不利"},{"label":"D","text":"慢性筋伤患者"},{"label":"E","text":"开放性骨折"}],"answer":"A","id":"c2s12q2"},{"prompt":"桡骨远端骨折夹板固定时，用扎带固定好后，扎带结应打在","options":[{"label":"A","text":"尺掌侧"},{"label":"B","text":"桡腕侧"},{"label":"C","text":"桡背侧"},{"label":"D","text":"尺背侧"},{"label":"E","text":"腕部"}],"answer":"C","id":"c2s12q3"},{"prompt":"夹板固定后，应1~2周内要经常检查并调整扎带的松紧度，扎带松弛时应及时调整扎带的松紧度，确保上下（ ）的正常移动度（ ）","options":[{"label":"A","text":"1cm"},{"label":"B","text":"2cm"},{"label":"C","text":"3cm"},{"label":"D","text":"4cm"},{"label":"E","text":"5cm"}],"answer":"A","id":"c2s12q4"},{"prompt":"桡骨远端骨折夹板固定时，夹板上端达前臂中上1/3，（ ）夹板下超腕关节。","options":[{"label":"A","text":"尺侧"},{"label":"B","text":"背侧"},{"label":"C","text":"桡、背侧"},{"label":"D","text":"尺掌侧"},{"label":"E","text":"尺背侧"}],"answer":"C","id":"c2s12q5"}]},{"id":"c2s13","title":"第十六节 石膏固定技术","questions":[{"prompt":"石膏绷带固定病人的正确处理措施是（ ）","options":[{"label":"A","text":"患肢平放并停止一切肢体活动"},{"label":"B","text":"石膏内肢体局部疼痛时，应填塞物品衬垫"},{"label":"C","text":"石膏未干前用手掌托扶，不可留下手指压痕"},{"label":"D","text":"有伤口者应在石膏干燥后开"},{"label":"E","text":"手指、脚趾端应包裹在石膏内"}],"answer":"C","id":"c2s13q1"},{"prompt":"石膏固定的病人血液循环障碍最早出现的症状是（ ）","options":[{"label":"A","text":"感觉异常"},{"label":"B","text":"疼痛"},{"label":"C","text":"苍白"},{"label":"D","text":"体温下降"},{"label":"E","text":"发绀"}],"answer":"B","id":"c2s13q2"},{"prompt":"骨折石膏固定处理措施错误的是（ ）","options":[{"label":"A","text":"抬高患肢，多做骨折远侧足（指）活动"},{"label":"B","text":"遇患肢剧痛时注射吗啡止痛"},{"label":"C","text":"若属石膏压迫疼痛时，应对管型石膏开窗减压"},{"label":"D","text":"石膏拉脱变软或折断时应及时更换石膏"},{"label":"E","text":"拆石膏时，多需X线检查显示骨折处骨痂连接后可拆除"}],"answer":"B","id":"c2s13q3"},{"prompt":"四肢石膏固定后的处理，正确的是","options":[{"label":"A","text":"石膏未干透时，用手指抓紧"},{"label":"B","text":"主诉疼痛，及时给予止痛剂"},{"label":"C","text":"固定范围外的肌肉舒缩活动"},{"label":"D","text":"观察肢体远端血液循环"},{"label":"E","text":"疼痛时向石膏内塞垫"}],"answer":"D","id":"c2s13q4"},{"prompt":"石膏固定最严重的并发症是","options":[{"label":"A","text":"压疮"},{"label":"B","text":"化脓性皮炎"},{"label":"C","text":"骨筋膜室综合征"},{"label":"D","text":"骨质疏松"},{"label":"E","text":"关节僵硬"}],"answer":"C","id":"c2s13q5"}]},{"id":"c2s14","title":"第十七节 望诊的延伸——读片基础（X线、CT、MRI）","questions":[{"prompt":"观察骨最好的影像检查为（ ）","options":[{"label":"A","text":"摄片"},{"label":"B","text":"CT"},{"label":"C","text":"MRI"},{"label":"D","text":"B超"},{"label":"E","text":"核素扫描"}],"answer":"B","id":"c2s14q1"},{"prompt":"观察软组织最好的检查为（ ）","options":[{"label":"A","text":"摄片"},{"label":"B","text":"CT"},{"label":"C","text":"MRI"},{"label":"D","text":"B超"},{"label":"E","text":"核素扫描"}],"answer":"C","id":"c2s14q2"},{"prompt":"观察软骨最好的检查为（ ）","options":[{"label":"A","text":"摄片"},{"label":"B","text":"CT"},{"label":"C","text":"MRI"},{"label":"D","text":"B超"},{"label":"E","text":"核素扫描"}],"answer":"C","id":"c2s14q3"},{"prompt":"跟骨的常规摄片体位是","options":[{"label":"A","text":"正位、轴位"},{"label":"B","text":"侧位、轴位"},{"label":"C","text":"斜位、轴位"},{"label":"D","text":"正位、侧位"},{"label":"E","text":"正位、切线位"}],"answer":"B","id":"c2s14q4"},{"prompt":"一车祸致股骨干粉碎性骨折的患者，保守治疗一年后，X线摄片发现髓腔内有一致密无骨结构阴影，临床多见于","options":[{"label":"A","text":"骨质增生"},{"label":"B","text":"骨质软化"},{"label":"C","text":"骨质钙化"},{"label":"D","text":"死骨形成"},{"label":"E","text":"骨内矿物质沉积"}],"answer":"D","id":"c2s14q5"}]}]},{"title":"第三章 临床实践思路","sections":[{"id":"c3s1","title":"第二节 筋骨病损的局部辨证——以膝部为例","questions":[{"prompt":"在筋骨病损的局部辩证中，下列除哪项外均为描述病机与诊断的基本要求（ ）","options":[{"label":"A","text":"定性"},{"label":"B","text":"定点"},{"label":"C","text":"定位"},{"label":"D","text":"定量"},{"label":"E","text":"定向"}],"answer":"B","id":"c3s1q1"},{"prompt":"在筋骨病损的疾病发生过程中，筋骨损伤的病机有伤筋、伤节和（ ）三个方面","options":[{"label":"A","text":"筋出槽"},{"label":"B","text":"骨错缝"},{"label":"C","text":"伤骨"},{"label":"D","text":"错位"},{"label":"E","text":"脱位"}],"answer":"C","id":"c3s1q2"},{"prompt":"在筋骨病损的局部辩证中，为进一步定量分析患者疼痛程度，基于患者自我感知的疼痛，临床常用的评估方法是（ ）","options":[{"label":"A","text":"触觉按压法"},{"label":"B","text":"活动感知法"},{"label":"C","text":"静息感受法"},{"label":"D","text":"视觉模拟法（VAS)"},{"label":"E","text":"叩诊激发法"}],"answer":"D","id":"c3s1q3"},{"prompt":"在筋骨病损的疾病发展过程中，对于膝关节疼痛，最容易出现压痛的部位是","options":[{"label":"A","text":"股骨内侧髁"},{"label":"B","text":"髌骨外缘"},{"label":"C","text":"鹅足部"},{"label":"D","text":"收肌结节"},{"label":"E","text":"膑尖下"}],"answer":"E","id":"c3s1q4"},{"prompt":"对于膝关节肿胀程度的评估，临床上可用浮髌试验分级法，其中3级是指","options":[{"label":"A","text":"髌骨明显隆起"},{"label":"B","text":"髌骨无法向股骨髁下压"},{"label":"C","text":"髌骨轻度隆起"},{"label":"D","text":"无液体"},{"label":"E","text":"少量液体"}],"answer":"A","id":"c3s1q5"}]}]},{"title":"第四章 骨折脱位","sections":[{"id":"c4s1","title":"第一节 认识骨折","questions":[{"prompt":"导致骨折多为斜形或螺旋形，软组织损伤较轻的暴力为（ ）","options":[{"label":"A","text":"直接暴力"},{"label":"B","text":"间接暴力"},{"label":"C","text":"肌肉的强烈拉力"},{"label":"D","text":"积累性外力"},{"label":"E","text":"持续性劳损"}],"answer":"B","id":"c4s1q1"},{"prompt":"下列属于不稳定骨折的是（ ）","options":[{"label":"A","text":"裂缝骨折"},{"label":"B","text":"青枝骨折"},{"label":"C","text":"斜形骨折"},{"label":"D","text":"横行骨折"},{"label":"E","text":"嵌插骨折"}],"answer":"C","id":"c4s1q2"},{"prompt":"下列属于骨折特有体征的是（ ）","options":[{"label":"A","text":"疼痛"},{"label":"B","text":"肿胀"},{"label":"C","text":"活动功能障碍"},{"label":"D","text":"异常活动"},{"label":"E","text":"瘀斑"}],"answer":"D","id":"c4s1q3"},{"prompt":"易发生骨折迟缓愈合的是","options":[{"label":"A","text":"胫骨下1/3骨折"},{"label":"B","text":"股骨颈基地骨折"},{"label":"C","text":"股骨转子间骨折"},{"label":"D","text":"腕舟骨结节部骨折"},{"label":"E","text":"胫骨上1/3骨折"}],"answer":"A","id":"c4s1q4"},{"prompt":"下列哪项不属于解剖复位的内容","options":[{"label":"A","text":"骨折的移位完全纠正"},{"label":"B","text":"骨折的对位好"},{"label":"C","text":"骨折的成角在10°以内"},{"label":"D","text":"恢复正常解剖关系"},{"label":"E","text":"骨折的畸形完全纠正"}],"answer":"C","id":"c4s1q5"}]},{"id":"c4s2","title":"第二节 桡骨远端骨折","questions":[{"prompt":"桡骨远端伸直型骨折，易出现（ ）","options":[{"label":"A","text":"枪刺畸形"},{"label":"B","text":"腕下垂畸形"},{"label":"C","text":"爪形手畸形"},{"label":"D","text":"猿手畸形"},{"label":"E","text":"餐叉样畸形"}],"answer":"E","id":"c4s2q1"},{"prompt":"桡骨远端关节面掌倾角为（ ）","options":[{"label":"A","text":"0°~10°"},{"label":"B","text":"10°~15°"},{"label":"C","text":"15°~30°"},{"label":"D","text":"30°~40°"},{"label":"E","text":"40°~45°"}],"answer":"B","id":"c4s2q2"},{"prompt":"桡骨下端骨折，以（ ）多见","options":[{"label":"A","text":"青年"},{"label":"B","text":"屈曲型"},{"label":"C","text":"伸直型"},{"label":"D","text":"桡偏型"},{"label":"E","text":"开放性骨折"}],"answer":"C","id":"c4s2q3"},{"prompt":"桡骨远端伸直型骨折的常用复位方法是","options":[{"label":"A","text":"折顶手法"},{"label":"B","text":"旋转复位法"},{"label":"C","text":"切开复位法"},{"label":"D","text":"牵抖复位法"},{"label":"E","text":"以上都不是"}],"answer":"D","id":"c4s2q4"},{"prompt":"屈曲型桡骨远端骨折","options":[{"label":"A","text":"骨折远端向桡侧和掌侧移位"},{"label":"B","text":"骨折远端向桡侧和背侧移位"},{"label":"C","text":"两者均可"},{"label":"D","text":"两者均不可"}],"answer":"A","id":"c4s2q5"}]},{"id":"c4s3","title":"第三节 认识脱位","questions":[{"prompt":"关节脱位的病因中以哪项为多见（ ）","options":[{"label":"A","text":"持续劳损"},{"label":"B","text":"肌肉强烈收缩"},{"label":"C","text":"直接暴力"},{"label":"D","text":"间接暴力"},{"label":"E","text":"感染"}],"answer":"D","id":"c4s3q1"},{"prompt":"新鲜脱位与陈旧性脱位的时间界限是（ ）","options":[{"label":"A","text":"1~2周"},{"label":"B","text":"2~3周"},{"label":"C","text":"3~4周"},{"label":"D","text":"4~5周"},{"label":"E","text":"2个月"}],"answer":"B","id":"c4s3q2"},{"prompt":"下列哪一项不是脱位早期的并发症（ ）","options":[{"label":"A","text":"神经损伤"},{"label":"B","text":"骨折"},{"label":"C","text":"血管损伤"},{"label":"D","text":"感染"},{"label":"E","text":"关节僵硬"}],"answer":"E","id":"c4s3q3"},{"prompt":"关节脱位手法整复不能成功的主要原因是","options":[{"label":"A","text":"瘀肿严重"},{"label":"B","text":"严重疼痛"},{"label":"C","text":"畸形严重"},{"label":"D","text":"关节间隙有障碍物"},{"label":"E","text":"神经损伤"}],"answer":"D","id":"c4s3q4"},{"prompt":"由于关节的解剖结构所致易发生脱位的关节是","options":[{"label":"A","text":"髋关节"},{"label":"B","text":"肩关节"},{"label":"C","text":"膝关节"},{"label":"D","text":"肘关节"},{"label":"E","text":"踝关节"}],"answer":"B","id":"c4s3q5"}]},{"id":"c4s4","title":"第四节 肩关节脱位","questions":[{"prompt":"肩关节脱位常合并的骨折是（ ）","options":[{"label":"A","text":"肱骨外科颈骨折"},{"label":"B","text":"肱骨干骨折"},{"label":"C","text":"肱骨大结节骨折"},{"label":"D","text":"肱骨小结节骨折"},{"label":"E","text":"肩胛骨骨折"}],"answer":"C","id":"c4s4q1"},{"prompt":"肩关节脱位常合并的血管损伤是（ ）","options":[{"label":"A","text":"锁骨下动脉"},{"label":"B","text":"腋动脉"},{"label":"C","text":"肱动脉"},{"label":"D","text":"肩胛下动脉"},{"label":"E","text":"旋肱后动脉"}],"answer":"B","id":"c4s4q2"},{"prompt":"肩关节脱位整复后应固定患肢于（ ）","options":[{"label":"A","text":"内收内旋屈肘位"},{"label":"B","text":"内收外旋屈肘位"},{"label":"C","text":"外展内旋屈肘位"},{"label":"D","text":"外展外旋屈肘位"},{"label":"E","text":"内外展屈肘位"}],"answer":"A","id":"c4s4q3"},{"prompt":"下列哪一项不是肩关节复位后的检查","options":[{"label":"A","text":"搭肩试验"},{"label":"B","text":"方肩畸形是否消失"},{"label":"C","text":"能否摸到异位肱骨头"},{"label":"D","text":"肩关节能否被动活动"},{"label":"E","text":"叶加森试验"}],"answer":"E","id":"c4s4q4"},{"prompt":"下列关于习惯性肩关节脱位的说法，哪一项不正确","options":[{"label":"A","text":"首次脱位后合并骨折畸形愈合"},{"label":"B","text":"首次脱位复位后未加妥当固定"},{"label":"C","text":"关节囊破裂口未修复"},{"label":"D","text":"关节囊松弛"},{"label":"E","text":"盂唇骨折及肱骨头凹陷骨折未修复"}],"answer":"A","id":"c4s4q5"}]}]},{"title":"第五章 脊柱","sections":[{"id":"c5s1","title":"第一节 落枕","questions":[{"prompt":"落枕时体检常见的压痛点在（ ）","options":[{"label":"A","text":"骶棘肌"},{"label":"B","text":"背阔肌"},{"label":"C","text":"斜方肌"},{"label":"D","text":"冈上肌"},{"label":"E","text":"冈下肌"}],"answer":"C","id":"c5s1q1"},{"prompt":"落枕往往起病较快，一般多在（ ）内痊愈（ ）","options":[{"label":"A","text":"3天"},{"label":"B","text":"1周"},{"label":"C","text":"2周"},{"label":"D","text":"3周"},{"label":"E","text":"4周"}],"answer":"B","id":"c5s1q2"},{"prompt":"项韧带位于颈部后侧的","options":[{"label":"A","text":"正中"},{"label":"B","text":"两侧"},{"label":"C","text":"正中及两侧"},{"label":"D","text":"颈椎小关节之前"},{"label":"E","text":"以上都不是"}],"answer":"A","id":"c5s1q3"},{"prompt":"颈椎小关节排列为","options":[{"label":"A","text":"冠状位"},{"label":"B","text":"矢状位"},{"label":"C","text":"水平位"},{"label":"D","text":"冠状位及矢状位"},{"label":"E","text":"冠状位及水平位"}],"answer":"C","id":"c5s1q4"},{"prompt":"颈神经一共有多少对","options":[{"label":"A","text":"6"},{"label":"B","text":"7"},{"label":"C","text":"8"},{"label":"D","text":"9"},{"label":"E","text":"10"}],"answer":"C","id":"c5s1q5"}]},{"id":"c5s2","title":"第二节 认识颈椎病","questions":[{"prompt":"颈椎病临床最常见的类型是（ ）","options":[{"label":"A","text":"椎动脉型"},{"label":"B","text":"脊髓型"},{"label":"C","text":"神经根型"},{"label":"D","text":"交感神经型"},{"label":"E","text":"混合型"}],"answer":"C","id":"c5s2q1"},{"prompt":"痹痛型颈椎病体检时发现患侧拇指、示指感觉减退时，常提示何部位有病变（ ）","options":[{"label":"A","text":"颈3~4"},{"label":"B","text":"颈4~5"},{"label":"C","text":"颈5~6"},{"label":"D","text":"颈6~7"},{"label":"E","text":"颈7至T1"}],"answer":"C","id":"c5s2q2"},{"prompt":"痹痛型颈椎病体检时发现患侧示、中指感觉减退时常提示何部位有病变（ ）","options":[{"label":"A","text":"颈3~5"},{"label":"B","text":"颈4~6"},{"label":"C","text":"颈5~7"},{"label":"D","text":"颈6~8"},{"label":"E","text":"颈7至T2"}],"answer":"D","id":"c5s2q3"},{"prompt":"颈椎病的主要治法是","options":[{"label":"A","text":"外用敷药"},{"label":"B","text":"内服药"},{"label":"C","text":"针灸治疗"},{"label":"D","text":"理筋手法"},{"label":"E","text":"手术治疗"}],"answer":"D","id":"c5s2q4"},{"prompt":"枕颌牵引治疗颈椎病，每次牵引时间约（ ）为宜","options":[{"label":"A","text":"15分钟"},{"label":"B","text":"30分钟"},{"label":"C","text":"45分钟"},{"label":"D","text":"60分钟"},{"label":"E","text":"90分钟"}],"answer":"B","id":"c5s2q5"}]},{"id":"c5s3","title":"第三节 认识椎间盘突出","questions":[{"prompt":"腰椎间盘突出症的好发部位为","options":[{"label":"A","text":"L1-2及L2-3"},{"label":"B","text":"L2-3及L3-4"},{"label":"C","text":"L3-4及L4-5"},{"label":"D","text":"L4-5及L5-S1"},{"label":"E","text":"以上都不是"}],"answer":"D","id":"c5s3q1"},{"prompt":"梨状肌综合征的主要症状是","options":[{"label":"A","text":"腰部酸痛"},{"label":"B","text":"臀部酸痛"},{"label":"C","text":"一侧腰臀酸痛伴下肢放射痛"},{"label":"D","text":"下肢放射痛及麻木"},{"label":"E","text":"腰部剧痛"}],"answer":"C","id":"c5s3q2"},{"prompt":"以下哪项不是腰椎间盘突出症的临床症状及体征","options":[{"label":"A","text":"腰痛"},{"label":"B","text":"下肢放射痛"},{"label":"C","text":"下肢麻木"},{"label":"D","text":"间歇性跛行"},{"label":"E","text":"腰椎活动受限"}],"answer":"D","id":"c5s3q3"},{"prompt":"坐骨神经的组成为","options":[{"label":"A","text":"L2、3 S1、2、3"},{"label":"B","text":"L4、5 S1、2"},{"label":"C","text":"L3、4、5 S1、2"},{"label":"D","text":"L4、5 S1、2、3"},{"label":"E","text":"L3、4、5 S1、2、3"}],"answer":"D","id":"c5s3q4"},{"prompt":"症状重、体征轻是以下哪种疾病的表现","options":[{"label":"A","text":"腰椎管狭窄"},{"label":"B","text":"腰椎间盘突出症"},{"label":"C","text":"梨状肌综合征"},{"label":"D","text":"急性腰扭伤"},{"label":"E","text":"腰椎肿瘤"}],"answer":"A","id":"c5s3q5"}]},{"id":"c5s4","title":"第四节 腰部扭伤","questions":[{"prompt":"腰部急性伤多发生在","options":[{"label":"A","text":"腰骶、腰3横突、腰方肌"},{"label":"B","text":"腰方肌、腰背筋膜、骶棘肌"},{"label":"C","text":"腰骶、骶髂部、骶棘肌"},{"label":"D","text":"骶棘、骶结节韧带"},{"label":"E","text":"以上都不是"}],"answer":"C","id":"c5s4q1"},{"prompt":"除了以下哪项之外都可能是腰扭伤的发病部位","options":[{"label":"A","text":"肌肉"},{"label":"B","text":"韧带"},{"label":"C","text":"小关节"},{"label":"D","text":"腰椎横突"},{"label":"E","text":"筋膜"}],"answer":"D","id":"c5s4q2"},{"prompt":"急性腰扭伤针灸可以选用的有效经验穴位为","options":[{"label":"A","text":"合谷"},{"label":"B","text":"外劳宫"},{"label":"C","text":"肾腧"},{"label":"D","text":"伏兔"},{"label":"E","text":"足三里"}],"answer":"B","id":"c5s4q3"},{"prompt":"下列哪个关节属于滑膜关节","options":[{"label":"A","text":"骨间膜"},{"label":"B","text":"椎间盘"},{"label":"C","text":"耻骨联合"},{"label":"D","text":"髋关节"},{"label":"E","text":"下尺桡关节"}],"answer":"D","id":"c5s4q4"},{"prompt":"除了下列哪项之外，均可能是急性腰扭伤的压痛点","options":[{"label":"A","text":"棘突间"},{"label":"B","text":"椎旁"},{"label":"C","text":"腰骶关节周围"},{"label":"D","text":"腰部腋中线区域"},{"label":"E","text":"髂后上棘周围"}],"answer":"D","id":"c5s4q5"}]}]},{"title":"第六章 上肢疾病","sections":[{"id":"c6s1","title":"第一节 冻结肩","questions":[{"prompt":"肩周炎常见的发病年龄为","options":[{"label":"A","text":"30左右"},{"label":"B","text":"40左右"},{"label":"C","text":"50左右"},{"label":"D","text":"60左右"},{"label":"E","text":"70左右"}],"answer":"C","id":"c6s1q1"},{"prompt":"下列哪项不是肩周炎的症状和体征","options":[{"label":"A","text":"肩部疼痛"},{"label":"B","text":"肩关节外展受限"},{"label":"C","text":"肩关节后伸受限"},{"label":"D","text":"夜间疼痛加剧"},{"label":"E","text":"疼痛弧试验阳性"}],"answer":"E","id":"c6s1q2"},{"prompt":"腰椎间盘突出症的典型症状是","options":[{"label":"A","text":"坐骨神经痛"},{"label":"B","text":"腰部活动受限"},{"label":"C","text":"腰背痛"},{"label":"D","text":"下肢无力"},{"label":"E","text":"腰痛伴坐骨神经痛"}],"answer":"E","id":"c6s1q3"},{"prompt":"下列哪块肌肉不是肩袖的组成部分","options":[{"label":"A","text":"三角肌"},{"label":"B","text":"冈上肌"},{"label":"C","text":"小圆肌"},{"label":"D","text":"肩胛下肌"},{"label":"E","text":"冈下肌"}],"answer":"A","id":"c6s1q4"},{"prompt":"下列哪项不是肩周炎的X片可能出现的情况","options":[{"label":"A","text":"冈上肌腱处钙化"},{"label":"B","text":"大结节有密度增高影"},{"label":"C","text":"肱骨近端骨质疏松表现"},{"label":"D","text":"骨皮质不连续"},{"label":"E","text":"没有阳性表现"}],"answer":"D","id":"c6s1q5"}]}]},{"title":"第七章 下肢疾病","sections":[{"id":"c7s1","title":"第一节 膝骨关节炎","questions":[{"prompt":"骨关节结核与类风湿关节炎早期可靠的鉴别诊断依据是（ ）","options":[{"label":"A","text":"血沉增快"},{"label":"B","text":"对称区域的关节肿胀"},{"label":"C","text":"MRI检查"},{"label":"D","text":"活体组织检查"},{"label":"E","text":"关节穿刺取关节液检查"}],"answer":"D","id":"c7s1q1"},{"prompt":"化脓性关节炎相当于中医哪种疾病（ ）","options":[{"label":"A","text":"关节流注"},{"label":"B","text":"附骨疽"},{"label":"C","text":"流痰"},{"label":"D","text":"有头疽"},{"label":"E","text":"脱疽"}],"answer":"A","id":"c7s1q2"},{"prompt":"骨关节结核的好发部位是（ ）","options":[{"label":"A","text":"多囊性、蜂窝状或肥皂泡样改变"},{"label":"B","text":"葱皮样骨膜反应"},{"label":"C","text":"髓腔扩大，广泛骨质疏松，呈磨砂玻璃样改变"},{"label":"D","text":"日光放射状骨膜反应"},{"label":"E","text":"针刺样骨膜反应"}],"answer":"C","id":"c7s1q3"},{"prompt":"双膝外翻可见的畸形是","options":[{"label":"A","text":"“O”形腿"},{"label":"B","text":"“X”形腿"},{"label":"C","text":"两者皆是"},{"label":"D","text":"两者皆否"}],"answer":"B","id":"c7s1q4"},{"prompt":"导致退行性骨关节病的主要原因是","options":[{"label":"A","text":"肝肾不足、风寒湿邪"},{"label":"B","text":"风寒湿邪、慢性外伤"},{"label":"C","text":"肝肾不足、慢性劳损"},{"label":"D","text":"肝肾不足、直接暴力"},{"label":"E","text":"直接暴力、慢性劳损"}],"answer":"C","id":"c7s1q5"}]},{"id":"c7s2","title":"第二节 踝关节扭伤","questions":[{"prompt":"踝关节跖屈内翻时，容易损伤（ ）","options":[{"label":"A","text":"距腓前韧带"},{"label":"B","text":"跟腓韧带"},{"label":"C","text":"距腓后韧带"},{"label":"D","text":"三角韧带"},{"label":"E","text":"下胫腓韧带"}],"answer":"A","id":"c7s2q1"},{"prompt":"踝关节单纯内翻最易损伤的韧带是（ ）","options":[{"label":"A","text":"距腓前韧带"},{"label":"B","text":"三角韧带"},{"label":"C","text":"跟腓韧带"},{"label":"D","text":"下胫腓韧带"},{"label":"E","text":"距腓后韧带"}],"answer":"C","id":"c7s2q2"},{"prompt":"踝关节外翻扭伤时，在 前下方肿胀，压痛明显，若将足部做 时，则内踝前下方发生剧痛。","options":[{"label":"A","text":"外踝，内翻动作"},{"label":"B","text":"内踝，外翻动作"},{"label":"C","text":"内踝，内翻动作"},{"label":"D","text":"外踝，外翻动作"},{"label":"E","text":"内踝，背伸动作"}],"answer":"B","id":"c7s2q3"},{"prompt":"踝关节外侧副韧带起自踝关节外侧，止于距骨前外侧的为 ，止于跟骨外侧的为跟腓韧带，止于距骨后外侧的为 。","options":[{"label":"A","text":"胫腓前韧带，距腓后韧带"},{"label":"B","text":"距腓前韧带，胫腓后韧带"},{"label":"C","text":"胫腓前韧带，胫腓后韧带"},{"label":"D","text":"距腓前韧带，距腓后韧带"},{"label":"E","text":"距腓后韧带，距腓前韧带"}],"answer":"D","id":"c7s2q4"},{"prompt":"踝关节内翻扭伤采用 固定，外翻扭伤采取采用 固定，一般固定3周左右。","options":[{"label":"A","text":"外翻位，内翻位"},{"label":"B","text":"内翻位，外翻位"},{"label":"C","text":"外翻位，背伸位"},{"label":"D","text":"内翻位，背屈位"},{"label":"E","text":"背伸位，背屈位"}],"answer":"A","id":"c7s2q5"}]},{"id":"c7s3","title":"第三节 跟痛症","questions":[{"prompt":"跟痛症中跟下痛有（ ）","options":[{"label":"A","text":"跟骨结核"},{"label":"B","text":"跟后滑囊炎"},{"label":"C","text":"跟骨下脂肪垫炎"},{"label":"D","text":"跟腱止点撕裂伤"},{"label":"E","text":"痹痛性跟痛症"}],"answer":"C","id":"c7s3q1"},{"prompt":"跟痛症中如下哪一种病为跟后痛（ ）","options":[{"label":"A","text":"肾虚性跟痛"},{"label":"B","text":"距腱起点筋膜炎"},{"label":"C","text":"跟下滑囊炎"},{"label":"D","text":"跟骨下脂肪垫炎"},{"label":"E","text":"痹痛性跟痛症"}],"answer":"E","id":"c7s3q2"},{"prompt":"下列哪种病压痛点在足底（ ）","options":[{"label":"A","text":"肾虚性跟痛症"},{"label":"B","text":"跟腱止点撕裂"},{"label":"C","text":"跟骨下滑囊炎"},{"label":"D","text":"跟后滑囊炎"},{"label":"E","text":"踝关节扭伤"}],"answer":"C","id":"c7s3q3"},{"prompt":"下列哪种病跟穿着硬帮鞋有关","options":[{"label":"A","text":"肾虚性跟痛症"},{"label":"B","text":"跟腱止点撕裂"},{"label":"C","text":"跟骨下滑囊炎"},{"label":"D","text":"跟后滑囊炎"},{"label":"E","text":"踝关节扭伤"}],"answer":"D","id":"c7s3q4"},{"prompt":"踝部疾病中症状可以自行消失的为","options":[{"label":"A","text":"痹症性跟痛症"},{"label":"B","text":"跟骨骨骺炎"},{"label":"C","text":"足底筋膜炎"},{"label":"D","text":"跟腱骨膜囊炎"},{"label":"E","text":"跟腱炎"}],"answer":"B","id":"c7s3q5"}]}]},{"title":"第八章 骨病","sections":[{"id":"c8s1","title":"第一节 认识骨质疏松","questions":[{"prompt":"骨质疏松的定义是（ ）","options":[{"label":"A","text":"骨矿含量降低"},{"label":"B","text":"骨组织微结构退化、破坏"},{"label":"C","text":"骨骼脆性增加容易引起骨折的全身性疾病"},{"label":"D","text":"以上都是"}],"answer":"D","id":"c8s1q1"},{"prompt":"绝经后骨质疏松症属于（ ）","options":[{"label":"A","text":"原发性骨质疏松症"},{"label":"B","text":"继发性骨质疏松症"},{"label":"C","text":"特发性骨质疏松症"},{"label":"D","text":"以上都不是"}],"answer":"A","id":"c8s1q2"},{"prompt":"以下不是骨质疏松症的危险因素（ ）","options":[{"label":"A","text":"老龄"},{"label":"B","text":"肥胖"},{"label":"C","text":"性激素低下"},{"label":"D","text":"体力活动缺乏"}],"answer":"B","id":"c8s1q3"},{"prompt":"死亡率、致残率最高的骨质疏松性骨折是","options":[{"label":"A","text":"椎骨骨折"},{"label":"B","text":"Colles’骨折"},{"label":"C","text":"髋部骨折"},{"label":"D","text":"肋骨骨折"}],"answer":"C","id":"c8s1q4"},{"prompt":"对于低骨量患者药物干预的最重要目的是","options":[{"label":"A","text":"增加骨量"},{"label":"B","text":"改善症状"},{"label":"C","text":"防止骨折"},{"label":"D","text":"提高生活质量"}],"answer":"C","id":"c8s1q5"}]},{"id":"c8s2","title":"第三节 认识骨肿瘤","questions":[{"prompt":"对骨肿瘤最具有诊断、鉴别诊断价值的检查是（ ）","options":[{"label":"A","text":"MRI"},{"label":"B","text":"核素扫描"},{"label":"C","text":"活体组织检查及病理检查"},{"label":"D","text":"C反应蛋白"},{"label":"E","text":"CT扫描"}],"answer":"C","id":"c8s2q1"},{"prompt":"最常见的骨肿瘤是（ ）","options":[{"label":"A","text":"骨淋巴肉瘤"},{"label":"B","text":"骨瘤"},{"label":"C","text":"骨转移瘤"},{"label":"D","text":"Ewing瘤"},{"label":"E","text":"成骨肉瘤"}],"answer":"C","id":"c8s2q2"},{"prompt":"脊柱疼痛剧烈，夜间尤甚常见于下列何种疾病（ ）","options":[{"label":"A","text":"脊柱转移性肿瘤"},{"label":"B","text":"增生性脊柱炎"},{"label":"C","text":"强直性脊柱炎"},{"label":"D","text":"腰椎结核"},{"label":"E","text":"先天性脊柱裂"}],"answer":"A","id":"c8s2q3"},{"prompt":"骨转移瘤多见于下列哪一年龄段","options":[{"label":"A","text":"40~60岁"},{"label":"B","text":"5~10岁"},{"label":"C","text":"60~70岁"},{"label":"D","text":"20~40岁"},{"label":"E","text":"以上都不是"}],"answer":"D","id":"c8s2q4"},{"prompt":"骨肉瘤的好发年龄段是","options":[{"label":"A","text":"45岁以上"},{"label":"B","text":"10岁以下"},{"label":"C","text":"35~45岁"},{"label":"D","text":"10~25岁"},{"label":"E","text":"以上都不是"}],"answer":"D","id":"c8s2q5"}]}]},{"title":"第九章 手术","sections":[{"id":"c9s1","title":"第一节 认识半月板","questions":[{"prompt":"用于诊断半月板损伤的试验是（ ）","options":[{"label":"A","text":"跟臀试验"},{"label":"B","text":"杜氏试验"},{"label":"C","text":"麦氏试验"},{"label":"D","text":"滚轴试验"},{"label":"E","text":"抽屉试验"}],"answer":"C","id":"c9s1q1"},{"prompt":"半月板损伤可以分为几度（ ）","options":[{"label":"A","text":"2度"},{"label":"B","text":"3度"},{"label":"C","text":"4度"},{"label":"D","text":"5度"},{"label":"E","text":"6度"}],"answer":"B","id":"c9s1q2"},{"prompt":"下列错误的是（ ）","options":[{"label":"A","text":"内侧半月板较大呈“C”形"},{"label":"B","text":"外侧半月板较小而厚，近似“O”形"},{"label":"C","text":"半月板横断破裂多见于半月板中央，易发生绞锁"},{"label":"D","text":"半月板血运较差，除边缘损伤，一般不容易治愈"},{"label":"E","text":"半月板损伤如症状明显或绞锁严重，应尽早行关节镜手术"}],"answer":"C","id":"c9s1q3"},{"prompt":"半月板损伤最常见的部位为","options":[{"label":"A","text":"前角"},{"label":"B","text":"体部游离缘"},{"label":"C","text":"后角"},{"label":"D","text":"体部固定缘"},{"label":"E","text":"以上都不是"}],"answer":"C","id":"c9s1q4"},{"prompt":"以下哪项不是半月板损伤的症状和体征","options":[{"label":"A","text":"膝部疼痛"},{"label":"B","text":"膝部肿胀"},{"label":"C","text":"膝部发热"},{"label":"D","text":"打软腿"},{"label":"E","text":"关节交锁和卡顿感"}],"answer":"C","id":"c9s1q5"}]}]},{"title":"第十章 考试（主观题）","sections":[{"id":"c10s1","title":"一、简答题","questions":[{"kind":"open","note":"共4题，每题3分，共12分","parts":["1.简述练功疗法（功能锻炼）的作用。","2.股骨头坏死的常见病因。","3.简述骨折常见的合并伤有哪些。"],"answerParts":["1.简述练功疗法（功能锻炼）的作用。 ①活血化瘀，消肿止痛：（0.5分）②濡养患肢关节筋络；（0.5分）③促进骨折迅速愈合；（0.5分）④防治筋肉萎缩；（0.5分）⑤避免关节粘连和骨质疏松。（1分）","2.股骨头坏死的常见病因（1）非创伤性，酒精（酗酒）（1分）、糖皮质激素（1分）最常见，其他包括减压病、血红蛋白疾病、放射疗法、胰腺疾病、高尿酸血症、动脉硬化等（2）创伤性股骨头坏死，因股骨颈骨折、髋关节脱位后出现（1分）（3）找不到病因的称为特发性股骨头坏死","3.简述骨折常见的合并伤有哪些。骨折常见的合并伤：骨折的同时合并有血管、神经和内脏损伤者称之为合并伤。合并伤最常见的是脑、脊髓和肺部损伤（1.5分），其次为周围神经损伤、泌尿系损伤、血管损伤和腹腔内脏损伤（1.5分）。","4. 简述骨折的功能复位标准。①对线：骨折部的旋转移位必须完全矫正。成角移位若与关节活动方向一致，日后可在骨痂改造塑形时有一定的矫正和适应，但成人不宜超过10°，儿童不宜超过15°。成角若与关节活动方向垂直则必须矫正；膝关节的关节面应与地面平行；前臂双骨折成角畸形会影响前臂旋转功能。（1分）②对位：长骨干骨折，对位应达到1/3以上，干骺端骨折对位应达3/4以上。（1分）②长度：儿童下肢骨折短缩不得超过2cm，成人要求短缩移位不超过1cm。（1分）"],"id":"c10s1q1"}]},{"id":"c10s2","title":"二、论述题","questions":[{"kind":"open","note":"","parts":["1.小儿桡骨头半脱位的诊断依据是什么?如何整复?","2.什么是化脓性关节炎?其感染途径和致病菌有哪些?","3.请从“动静结合、筋骨并重、内外兼治、医患合作”四方面论述骨折的治疗原则。","4.创伤初期常用内治法适应症及代表方。","5.膝关节外伤后疼痛有哪些疾病需要鉴别诊断？"],"answerParts":["1.小儿桡骨头半脱位的诊断依据是什么?如何整复? 答：诊断依据：（1）发生在3岁以下的幼儿，患肢有被牵拉史。（1分）（2）患侧肘部疼痛，肘关节呈半屈曲，前臂呈旋前位，不能抬举与取物，肘关节不能自由活动，桡骨小头处压痛明显，局部无明显肿胀或畸形（1分）。X线检查无阳性发现。（1分）复位方法：面对患儿，一手握肘部，拇指按在桡骨头处，另一手握腕部适当牵引，缓慢旋后即可感入臼声，患儿能主动屈伸上举患肢即复位。（2分）","2.什么是化脓性关节炎?其感染途径和致病菌有哪些?答：化脓关节炎是指关节腔及其组成部的化脓性感染。 （1分）其感染途径为：①血行感染：疔肿、蜂窝组织炎、中耳炎及伤寒、猩红热等炎症疾患都能导致化脓性关节炎。（1分）②直接感染：关节穿通伤、关节的手术及穿刺等污染。(1分)③蔓延感染：关节附近的化脓性病灶，蔓延到邻近关节形成化脓性关节炎。 (1分)致病菌：金黄色葡萄球菌（0.5分），溶血性链球菌、肺炎双球菌及大肠杆菌等（0.5分）","3.请从“动静结合、筋骨并重、内外兼治、医患合作”四方面论述骨折的治疗原则。骨折的治疗，尽可能做到骨折复位不增加局部组织损伤，固定骨折而不妨碍肢体活动，因而可以促进全身气血循环，增强新陈代谢，骨折愈合和功能恢复齐头并进，并可使患者痛苦少、骨折愈合快。（1分）骨折的治疗首先是复位，力争一次手法整复正常。切开复位则为了达到解剖复位，早期功能锻炼的目的。无论采用何种复位方法，都应首先考虑骨折治疗“筋骨并重”的原则。（1分）其次是固定，选用何种固定方法，除了依据骨折的部位和类型以外，还应结合患者的年龄、整体情况和对功能的要求，充分体现骨折治疗“医患合作”的原则。（1分）第三是功能锻炼，包括主动和被动锻炼，以主动锻炼为主，充分体现骨折治疗“动静结合”的原则。（1分）除此以外，骨折三期辨证治疗，体现了骨折治疗“内外兼治”的原则。（1分）","4.创伤初期常用内治法适应症及代表方损伤早期的内治法有攻下逐瘀法、行气活血法、清热凉血法，开窍活血法。（1分）(1)攻下逐瘀法：适用于损伤早期蓄瘀、大便不通、舌红苔黄，脉数的体实患者，代表方剂有大成汤、鸡鸣散、桃仁承气汤等。（1分）(2)行气活血法：适用于损伤早期气滞血瘀肿痛并见，但无实、热、闭结之征不必攻下者，代表方剂有血府逐瘀汤、桃红四物汤等。（1分）(3)清热凉血法：适用于跌打损伤而引起的错经妄行，以及损伤邪热内攻、壅聚成毒等症。清热凉血方有犀角地黄汤、清心汤等；清热解毒方有五味消毒饮、黄连解毒汤、龙胆泻肝汤等。（1分）(4)开窍活血法：本法适用于头部损伤或跌打重症神志昏迷者。常用方剂有黎洞丸，夺命丹，三黄宝蜡丸，苏合香丸等。（1分）","5.膝关节外伤后疼痛有哪些疾病需要鉴别诊断：骨折：包括股骨髁，髌骨，胫骨平台，腓骨小头等，局部有肿胀，压痛，膝关节活动受限，X线或者CT可帮助诊断。（2分）脱位：包括膝关节脱位和髌骨脱位。膝关节脱位需要很大暴力，局部肿胀，疼痛剧烈，可伴有血管神经损伤。髌骨脱位暴力较小，部分患者可自行复位。X线或者CT可帮助诊断。（2分）筋伤：包括侧副韧带损伤，交叉韧带损伤，半月板损伤。通过侧向试验，抽屉试验，麦氏征等可帮助鉴别诊断，MRI可以确诊。（2分）"],"id":"c10s2q1"}]},{"id":"c10s3","title":"三、病案分析","questions":[{"kind":"open","note":"共6题，每题10-12分，共63分","parts":["1.患者男性，29岁，运动时不慎扭伤，伤后自诉右踝疼痛肿胀，踝关节活动受限，故来院就诊。查体：右踝青紫肿胀明显，踝关节活动受限，内外踝压痛（+）。摄片提示：右双踝骨折。（1）为进一步明确诊断及治疗方案，还需进行什么检查。（2）若该患者影像学检查提示踝关节骨折无明显移位，可采取何种固定方式，并简述其固定方法。（3）若患者局部皮肤出现张力性水疱，则应首先采取何种治疗方法。（6分）","2.患者女性，70岁，平素时有腰膝酸软，容易疲劳，夜间偶有小腿抽筋，自行按摩后可缓解，无肢体麻木等。三日前外出时不慎跌倒，臀部坐地，伤后即感腰背疼痛，活动不利，但尚能行走，回家卧床休息后疼痛未缓解，反见腹胀便秘，遂至医院就诊。查体：神清，平卧，脊柱胸腰段叩痛明显，伴轻度放射至两侧胁肋，腹软，无压痛及反跳痛。脉细弦，舌暗苔腻。摄片提示： T12椎体楔形变。（1）该病案初步诊断是什么。（2）为进一步明确诊断，还需进行什么检查。（3）试述针对本病提出中医综合治疗方案。","3.患者，男，52岁，车撞伤后右膝关节疼痛肿胀6小时。体格检查：右膝关节肿胀，膝关节内侧皮下瘀斑，局部压痛阳性。浮髌试验（-），侧向试验（+），抽屉试验（-），麦氏征检查无法配合完成，X线检查未见异常。MRI检查示右膝内侧副韧带处弥漫高信号，半月板高信号水平贯穿。该患者首先考虑的诊断是什么，其治疗方案是什么？","4.患者，女性，70岁，于家中不慎跌倒，右手撑地，伤后自觉右肩疼痛活动受限，故来院就诊。查体：右肩稍肿，肩关节活动受限，肱骨近端压痛（+）。摄片提示：右肱骨外科颈骨折，骨折端外侧嵌插，内侧分离，骨折端向内成角畸形。（1）为进一步明确诊断及治疗方案，还需进行什么检查。（2）根据该患者影像学检查属于何种骨折类型。（3）试针对该患者拟定其中医综合治疗方案。（4）该患者后期应预防何种并发症发生。","5.患儿，女性，3岁，被家长牵拉左手腕及前臂后出现哭闹，左上肢拒绝活动，查体：左肘关节活动首先明显，肘关节外侧压痛，手指活动不受限。查X线：未见明显骨折。问：（1）目前最可能的诊断；（2）整复手法（3）复位后如何固定","6.患者，女性，14岁，2个月前轻微外伤后出现右小腿膝关节下方酸痛，肿块逐渐增大，疼痛难忍，夜间尤其明显，无发热。体格检查：右胫骨上段膨隆，压痛（+），局部皮温不高，X线显示胫骨上段骨质破坏，骨膜呈现“葱皮”样改变。问：目前最可能的诊断，鉴别诊断，需做何种检查明确诊断，治疗原则。"],"answerParts":["1.参考答案：（1）右踝关节CT平扫。（2分）（2）夹板固定或石膏固定。夹板固定先在内外踝各放置一压垫，用5块夹板经行固定，内外后侧夹板上平小腿上1/3处，下达足跟部，前内侧及前外侧夹板较窄，其长度上平胫骨结节，下至踝关节前缘，内翻骨折固定于外翻位，外翻骨折固定于内翻位，将踝关节固定于中立位4-6周即可。或根据骨折位置可选用石膏托或U型石膏进行固定，至骨折临床愈合拆除石膏。（8分）（3）患肢抬高置于牵引架，行跟骨结节牵引，待软组织肿胀消退，再根据骨折类型拟定后续治疗方案。（2分）","2.参考答案：（1）胸12椎体压缩性骨折、骨质疏松症（4分）（2）胸腰椎MRI/CT、骨密度（3分）（3）卧床休息，早期骨折处垫软枕并对症处理，待疼痛减轻后逐渐进行腰背肌锻炼，包括仰卧位的五点支撑法、三点支撑法、四点支撑法等（2分）。同时可依据骨折三期辨证治疗原则，配合中药内服、熏洗、外敷、针灸、理疗等综合治疗。该患者系骨质疏松性骨折，今后再次骨折风险较大，故根据骨密度检查结果，给予常规抗骨质疏松治疗。（2分）","3.首先考虑诊断：右膝关节内侧副韧带损伤，内侧半月板损伤。（2分）治疗方案：1.临时固定可以用长腿石膏或者支具固定于膝关节功能位。（2分）2药物：初期治宜活血消肿，祛瘀止痛为主，方用桃红四物汤加减。后期治以温经活血，壮筋活络为主，方用健步虎潜丸加减。（2分）3手术：该患者合并半月板损伤，一般应尽早手术。（2分）4练功：在伤后两三天即可鼓励患者做股四头肌的功能锻炼损伤，后期可做膝关节伸屈运动及肌力锻炼。（2分）","4.参考答案：（1）右肩关节CT平扫。（2分）（2）外展型骨折。（2分）（3）首先整复骨折移位，患者坐位，屈肘90°，一助手用布绕过腋窝向上提拉，另一助手握其肘部向下牵拉，先矫正重叠移位，再在助手帮助下牵引并内收其上臂纠正外展移位。复位后用上臂超肩关节固定法，选用长夹板3块分别放置于上臂外侧，短夹板1块（夹板一端用棉花包裹呈蘑菇头状顶住腋窝部）放在患肢内侧，再用长布带固定。此外按照骨折三期辨证原则进行药物治疗，同时指导患者积极功能锻炼。（4分）（4）肩周炎。（2分）","5.答：（1）左桡骨小头半脱位；（4分）（2）复位方法：面对患儿，一手握肘部，拇指按在桡骨头处，另一手握腕部适当牵引，缓慢旋后即可感入臼声，患儿能主动屈伸上举患肢即复位。（4分）（3）复位后不可牵拉，可不固定，也可悬吊固定2-3天。（2分）","6.答：（1）最可能的诊断：右胫骨骨肉瘤，（2分）（2）鉴别诊断：尤文肉瘤发病快，常伴有发热，骨肉瘤发热不多，病理学诊断可明确；化脓性骨髓炎，常伴有红肿热痛及全身感染中毒症状，软组织或穿刺可有脓液，MRI可见感染灶和脓液。骨结核，一般发病位于关节，骨干少常有冷脓肿。（4分）（3）进一步查CT及MRI（增强），穿刺或切除病理检查为诊断金指标（2分）（4）治疗：放疗化疗使肿瘤缩小及局限后手术治疗。（2分）"],"id":"c10s3q1"}]}]}]}</script>
+  <script>
+    (() => {
+      const DATA = JSON.parse(document.getElementById("quiz-data").textContent);
+      const STORAGE_KEY = "gushang-quiz:progress:v1";
+
+      // ---------- Data index ----------
+      const CHAPTERS = DATA.chapters;
+      const SECTIONS = [];
+      const QUESTIONS = new Map();
+      CHAPTERS.forEach((ch, ci) => {
+        ch.key = `ch${ci}`;
+        ch.sections.forEach((sec) => {
+          sec.chapter = ch;
+          SECTIONS.push(sec);
+          sec.questions.forEach((q, qi) => {
+            q.no = qi + 1;
+            q.section = sec;
+            q.isOpen = q.kind === "open";
+            QUESTIONS.set(q.id, q);
+          });
+        });
+      });
+      const CHOICE_TOTAL = [...QUESTIONS.values()].filter((q) => !q.isOpen).length;
+      const OPEN_TOTAL = QUESTIONS.size - CHOICE_TOTAL;
+
+      // ---------- State ----------
+      const state = {
+        mode: "instant",
+        scope: "all", // all | ch:<key> | sec:<id>
+        answers: new Map(), // id -> { sel: "A", status: pending|correct|incorrect }
+        submitted: false,
+        summary: null, // { correct, total }
+        wrongIds: [],
+        retry: [], // stack of { round, ids }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      const ICON = {
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        cross: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+      };
+
+      // ---------- Persistence ----------
+      function save() {
+        try {
+          const answers = {};
+          state.answers.forEach((a, id) => {
+            if (a.sel) answers[id] = a;
+          });
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              v: 1,
+              mode: state.mode,
+              scope: state.scope,
+              submitted: state.submitted,
+              summary: state.summary,
+              wrongIds: state.wrongIds,
+              answers,
+            })
+          );
+        } catch (e) {
+          /* 存储不可用时静默忽略 */
+        }
+      }
+      function load() {
+        let saved;
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        } catch (e) {
+          return;
+        }
+        if (!saved || saved.v !== 1) return;
+        if (saved.mode === "instant" || saved.mode === "exam") state.mode = saved.mode;
+        if (typeof saved.scope === "string" && scopeExists(saved.scope)) state.scope = saved.scope;
+        Object.entries(saved.answers || {}).forEach(([id, a]) => {
+          const q = QUESTIONS.get(id);
+          if (!q || q.isOpen || !a || !q.options.some((o) => o.label === a.sel)) return;
+          const status = a.status === "correct" || a.status === "incorrect" ? a.status : "pending";
+          state.answers.set(id, { sel: a.sel, status });
+        });
+        if (state.mode === "exam" && saved.submitted && saved.summary) {
+          state.submitted = true;
+          state.summary = saved.summary;
+          state.wrongIds = (saved.wrongIds || []).filter((id) => QUESTIONS.has(id));
+        }
+      }
+      function scopeExists(scope) {
+        if (scope === "all") return true;
+        if (scope.startsWith("ch:")) return CHAPTERS.some((c) => c.key === scope.slice(3));
+        if (scope.startsWith("sec:")) return SECTIONS.some((s) => s.id === scope.slice(4));
+        return false;
+      }
+
+      // ---------- Scope helpers ----------
+      function sectionsInScope(scope = state.scope) {
+        if (scope.startsWith("ch:")) return CHAPTERS.find((c) => c.key === scope.slice(3)).sections;
+        if (scope.startsWith("sec:")) return SECTIONS.filter((s) => s.id === scope.slice(4));
+        return SECTIONS;
+      }
+      // 当前展示的分组：错题练习时按错题 id 过滤
+      function visibleGroups() {
+        const top = state.retry[state.retry.length - 1];
+        if (top) {
+          const ids = new Set(top.ids);
+          return SECTIONS.map((s) => ({ section: s, questions: s.questions.filter((q) => ids.has(q.id)) })).filter(
+            (g) => g.questions.length
+          );
+        }
+        return sectionsInScope().map((s) => ({ section: s, questions: s.questions }));
+      }
+      const visibleChoices = () => visibleGroups().flatMap((g) => g.questions.filter((q) => !q.isOpen));
+
+      function tally(questions) {
+        let done = 0, correct = 0, wrong = 0, total = 0;
+        questions.forEach((q) => {
+          if (q.isOpen) return;
+          total += 1;
+          const a = state.answers.get(q.id);
+          if (a && a.sel) done += 1;
+          if (a && a.status === "correct") correct += 1;
+          if (a && a.status === "incorrect") wrong += 1;
+        });
+        return { done, correct, wrong, total };
+      }
+
+      // ---------- Header ----------
+      $("brandSub").textContent = `${CHOICE_TOTAL} 道选择题 · ${OPEN_TOTAL} 道主观题`;
+      function renderHeader() {
+        const all = tally([...QUESTIONS.values()]);
+        const graded = all.correct + all.wrong;
+        const rate = graded ? Math.round((all.correct / graded) * 100) : null;
+        const stats = $("headerStats");
+        stats.innerHTML = "";
+        stats.append(el("span", "", "已做"), el("strong", "", String(all.done)), el("span", "", `/ ${all.total}`));
+        if (rate != null) {
+          const extra = el("span", "hide-xs");
+          extra.append(el("span", "sep", "·"), el("span", "", "正确率 "), el("strong", "", `${rate}%`));
+          stats.append(extra);
+        }
+        $("progressFill").style.width = `${(all.done / all.total) * 100}%`;
+        document.querySelectorAll(".segmented button").forEach((b) => {
+          b.setAttribute("aria-checked", String(b.dataset.mode === state.mode));
+        });
+      }
+
+      // ---------- Sidebar ----------
+      function tocButton(cls, label, count, scope, dotClass) {
+        const b = el("button", `toc-item ${cls}`);
+        b.type = "button";
+        b.dataset.scope = scope;
+        if (dotClass != null) b.append(el("span", `toc-dot ${dotClass}`));
+        b.append(el("span", "toc-label", label), el("span", "toc-count num", count));
+        if (!state.retry.length && state.scope === scope) b.setAttribute("aria-current", "true");
+        return b;
+      }
+      function countLabel(questions) {
+        const t = tally(questions);
+        if (!t.total) return `${questions.length} 题`;
+        return `${t.done}/${t.total}`;
+      }
+      function renderToc() {
+        const toc = $("toc");
+        toc.innerHTML = "";
+        const allQs = [...QUESTIONS.values()];
+        toc.append(tocButton("toc-all", "全部题目", countLabel(allQs), "all"));
+        CHAPTERS.forEach((ch) => {
+          const chQs = ch.sections.flatMap((s) => s.questions);
+          toc.append(tocButton("toc-chapter", ch.title, countLabel(chQs), `ch:${ch.key}`));
+          ch.sections.forEach((sec) => {
+            const t = tally(sec.questions);
+            const dot = !t.total ? "open" : t.done === t.total ? "done" : t.done ? "partial" : "";
+            toc.append(tocButton("toc-section", sec.title, countLabel(sec.questions), `sec:${sec.id}`, dot));
+          });
+        });
+      }
+      $("toc").addEventListener("click", (e) => {
+        const b = e.target.closest(".toc-item");
+        if (!b) return;
+        setScope(b.dataset.scope);
+        closeDrawer();
+      });
+
+      // ---------- Scope header ----------
+      function scopeInfo() {
+        const top = state.retry[state.retry.length - 1];
+        if (top) return { crumb: "错题再练", title: `第 ${top.round} 轮 · ${top.ids.length} 道错题` };
+        if (state.scope.startsWith("ch:")) {
+          const ch = CHAPTERS.find((c) => c.key === state.scope.slice(3));
+          return { crumb: "按章练习", title: ch.title };
+        }
+        if (state.scope.startsWith("sec:")) {
+          const sec = SECTIONS.find((s) => s.id === state.scope.slice(4));
+          return { crumb: sec.chapter.title, title: sec.title };
+        }
+        return { crumb: "全部章节", title: "全部题目" };
+      }
+      function renderScope() {
+        const card = $("scopeCard");
+        card.innerHTML = "";
+        const info = scopeInfo();
+        card.append(el("p", "scope-crumb", info.crumb), el("h2", "scope-title", info.title));
+        const groups = visibleGroups();
+        const qs = groups.flatMap((g) => g.questions);
+        const t = tally(qs);
+        const meta = el("div", "scope-meta num");
+        const chip = (color, text) => {
+          const c = el("span", "chip");
+          const dot = el("i");
+          dot.style.background = color;
+          c.append(dot, document.createTextNode(text));
+          return c;
+        };
+        if (t.total) {
+          meta.append(chip("var(--border-strong)", `${t.total} 道选择题`));
+          meta.append(chip("var(--text-2)", `已作答 ${t.done}`));
+          if (state.mode === "instant" || state.submitted) {
+            meta.append(chip("var(--ok)", `答对 ${t.correct}`), chip("var(--bad)", `答错 ${t.wrong}`));
+          }
+        }
+        const openCount = qs.length - t.total;
+        if (openCount) meta.append(chip("var(--text-3)", `${openCount} 道主观题，点开查看参考答案`));
+        card.append(meta);
+
+        if (state.retry.length) {
+          const banner = el("div", "retry-banner");
+          banner.append(el("span", "", "只显示上一轮做错的题目，已清空它们的作答。"));
+          const back = el("button", "btn btn-sm");
+          back.type = "button";
+          back.innerHTML = `${ICON.back}<span>返回</span>`;
+          back.addEventListener("click", goBack);
+          banner.append(back);
+          card.append(banner);
+        }
+
+        if (state.mode === "exam" && state.submitted && state.summary) {
+          const { correct, total } = state.summary;
+          const pct = total ? Math.round((correct / total) * 100) : 0;
+          const r = 26, c = 2 * Math.PI * r;
+          const score = el("div", "score-card");
+          score.innerHTML = `
+            <svg class="score-ring" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-bg" cx="32" cy="32" r="${r}"></circle>
+              <circle class="ring-fg" cx="32" cy="32" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct / 100)}"></circle>
+              <text x="32" y="37" text-anchor="middle">${pct}%</text>
+            </svg>`;
+          const text = el("div", "score-text num");
+          text.append(
+            el("strong", "", `答对 ${correct} / ${total} 题`),
+            el("span", "", state.wrongIds.length ? `有 ${state.wrongIds.length} 道错题，可点击下方“错题再练”。` : "全部答对。")
+          );
+          score.append(text);
+          card.append(score);
+        }
+      }
+
+      // ---------- Question cards ----------
+      const cardRefs = new Map();
+
+      function buildChoice(q) {
+        const card = el("article", "q-card");
+        card.dataset.id = q.id;
+        const head = el("div", "q-head");
+        head.append(el("span", "q-no num", String(q.no)), el("p", "q-stem", q.prompt));
+        const opts = el("div", "q-options");
+        opts.setAttribute("role", "group");
+        opts.setAttribute("aria-label", `第 ${q.no} 题选项`);
+        const buttons = q.options.map((o) => {
+          const b = el("button", "opt");
+          b.type = "button";
+          b.dataset.label = o.label;
+          b.append(el("span", "opt-letter", o.label), el("span", "opt-text", o.text), el("span", "opt-mark"));
+          b.addEventListener("click", () => choose(q, o.label));
+          opts.append(b);
+          return b;
+        });
+        const feedback = el("div", "q-feedback");
+        feedback.hidden = true;
+        feedback.setAttribute("aria-live", "polite");
+        card.append(head, opts, feedback);
+        cardRefs.set(q.id, { card, buttons, feedback });
+        paint(q);
+        return card;
+      }
+
+      function buildOpen(q) {
+        const card = el("article", "q-card");
+        const head = el("div", "q-head");
+        head.append(el("span", "q-no num", "主"), el("p", "q-stem", q.section.title));
+        card.append(head);
+        if (q.note) card.append(el("p", "open-note", q.note));
+        const list = el("ol", "open-list");
+        q.parts.forEach((p) => list.append(el("li", "", p)));
+        card.append(list);
+        const btn = el("button", "btn reveal-btn", "查看参考答案");
+        btn.type = "button";
+        const ans = el("div", "open-answer");
+        ans.hidden = true;
+        q.answerParts.forEach((p) => ans.append(el("p", "", p)));
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", () => {
+          ans.hidden = !ans.hidden;
+          btn.textContent = ans.hidden ? "查看参考答案" : "收起参考答案";
+          btn.setAttribute("aria-expanded", String(!ans.hidden));
+        });
+        card.append(btn, ans);
+        return card;
+      }
+
+      function paint(q) {
+        const ref = cardRefs.get(q.id);
+        if (!ref) return;
+        const a = state.answers.get(q.id) || { sel: null, status: "pending" };
+        const reveal = state.mode === "instant" ? a.status !== "pending" : state.submitted && a.status !== "pending";
+        ref.card.classList.toggle("is-correct", reveal && a.status === "correct");
+        ref.card.classList.toggle("is-wrong", reveal && a.status === "incorrect");
+        ref.buttons.forEach((b) => {
+          const label = b.dataset.label;
+          const isSel = a.sel === label;
+          const isKey = q.answer === label;
+          b.classList.remove("selected", "right", "wrong", "key");
+          let mark = "";
+          if (reveal) {
+            if (isSel && isKey) { b.classList.add("right"); mark = ICON.check; }
+            else if (isSel) { b.classList.add("wrong"); mark = ICON.cross; }
+            else if (isKey) { b.classList.add("key"); mark = ICON.check; }
+          } else if (isSel) {
+            b.classList.add("selected");
+          }
+          b.querySelector(".opt-mark").innerHTML = mark;
+          b.setAttribute("aria-pressed", String(isSel));
+        });
+        if (reveal) {
+          const ok = a.status === "correct";
+          ref.feedback.hidden = false;
+          ref.feedback.className = `q-feedback ${ok ? "ok" : "bad"}`;
+          ref.feedback.textContent = ok ? "回答正确" : a.sel ? `回答错误，正确答案是 ${q.answer}` : `未作答，正确答案是 ${q.answer}`;
+        } else {
+          ref.feedback.hidden = true;
+          ref.feedback.textContent = "";
+        }
+      }
+
+      function renderQuestions() {
+        const box = $("questions");
+        box.innerHTML = "";
+        cardRefs.clear();
+        const groups = visibleGroups();
+        if (!groups.length) {
+          box.append(el("p", "empty", "当前范围没有题目。"));
+          return;
+        }
+        const multi = groups.length > 1 || state.retry.length;
+        groups.forEach((g) => {
+          if (multi) {
+            const head = el("div", "sec-head");
+            const h = el("h2");
+            h.append(el("span", "sec-chapter", g.section.chapter.title), document.createTextNode(g.section.title));
+            head.append(h, el("span", "sec-count num", `${g.questions.length} 题`));
+            box.append(head);
+          }
+          g.questions.forEach((q) => box.append(q.isOpen ? buildOpen(q) : buildChoice(q)));
+        });
+      }
+
+      // ---------- Action bar ----------
+      function button(label, cls, onClick, extraCls = "") {
+        const b = el("button", `btn ${cls} ${extraCls}`.trim(), label);
+        b.type = "button";
+        b.addEventListener("click", onClick);
+        return b;
+      }
+      function renderActions() {
+        const info = $("actionInfo");
+        const btns = $("actionButtons");
+        info.innerHTML = "";
+        btns.innerHTML = "";
+        const choices = visibleChoices();
+        const t = tally(choices);
+        if (!t.total) {
+          $("actionBar").hidden = true;
+          return;
+        }
+        $("actionBar").hidden = false;
+        if (state.mode === "instant") {
+          info.append(el("strong", "", `${t.done}/${t.total}`), document.createTextNode(` 已做 · 答对 ${t.correct}`));
+          btns.append(button("重做本组", "", resetScope));
+        } else if (!state.submitted) {
+          info.append(document.createTextNode("已答 "), el("strong", "", `${t.done}/${t.total}`));
+          btns.append(button("清空", "", resetScope, "btn-secondary-xs"), button("提交测试", "btn-primary", submit));
+        } else {
+          const s = state.summary;
+          info.append(document.createTextNode("得分 "), el("strong", "", `${s.correct}/${s.total}`));
+          btns.append(button("重新作答", "", resetScope, state.wrongIds.length ? "btn-secondary-xs" : ""));
+          if (state.wrongIds.length) btns.append(button(`错题再练 (${state.wrongIds.length})`, "btn-primary", retryWrong));
+        }
+      }
+
+      // ---------- Actions ----------
+      function choose(q, label) {
+        const a = state.answers.get(q.id) || { sel: null, status: "pending" };
+        if (state.mode === "exam" && state.submitted) {
+          // 提交后改答案：退出结果视图
+          state.submitted = false;
+          state.summary = null;
+          state.wrongIds = [];
+          a.sel = a.sel === label ? null : label;
+          a.status = "pending";
+          state.answers.set(q.id, a);
+          refreshAll(false);
+          save();
+          return;
+        }
+        a.sel = state.mode === "exam" && a.sel === label ? null : label;
+        a.status = state.mode === "instant" ? (a.sel === q.answer ? "correct" : "incorrect") : "pending";
+        if (!a.sel) state.answers.delete(q.id);
+        else state.answers.set(q.id, a);
+        paint(q);
+        refreshChrome();
+        save();
+      }
+
+      function submit() {
+        const choices = visibleChoices();
+        const unanswered = choices.filter((q) => !(state.answers.get(q.id) || {}).sel).length;
+        if (unanswered && !confirm(`还有 ${unanswered} 题未作答，确定提交吗？`)) return;
+        let correct = 0;
+        const wrong = [];
+        choices.forEach((q) => {
+          const a = state.answers.get(q.id) || { sel: null };
+          const ok = a.sel === q.answer;
+          state.answers.set(q.id, { sel: a.sel, status: ok ? "correct" : "incorrect" });
+          if (ok) correct += 1;
+          else wrong.push(q.id);
+        });
+        state.submitted = true;
+        state.summary = { correct, total: choices.length };
+        state.wrongIds = wrong;
+        refreshAll(false);
+        save();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetScope() {
+        const choices = visibleChoices();
+        const done = choices.filter((q) => state.answers.has(q.id)).length;
+        if (done && !confirm(`清空当前范围内 ${done} 题的作答记录？`)) return;
+        choices.forEach((q) => state.answers.delete(q.id));
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        refreshAll(false);
+        save();
+      }
+
+      function retryWrong() {
+        if (!state.wrongIds.length) return;
+        const ids = state.wrongIds.slice();
+        ids.forEach((id) => state.answers.delete(id));
+        state.retry.push({ round: state.retry.length + 1, ids });
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        refreshAll(true);
+        save();
+      }
+
+      function goBack() {
+        state.retry.pop();
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        refreshAll(true);
+        save();
+      }
+
+      function setScope(scope) {
+        if (state.scope === scope && !state.retry.length) return;
+        state.scope = scope;
+        state.retry = [];
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        refreshAll(true);
+        save();
+      }
+
+      function setMode(mode) {
+        if (state.mode === mode) return;
+        state.mode = mode;
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        // 测试模式下未提交的选择不判分；切回即时模式时按当前选择重新判分
+        state.answers.forEach((a, id) => {
+          a.status = mode === "instant" ? (a.sel === QUESTIONS.get(id).answer ? "correct" : "incorrect") : "pending";
+        });
+        refreshAll(false);
+        save();
+      }
+
+      function clearAll() {
+        if (!confirm("确定清除全部做题记录吗？此操作不可恢复。")) return;
+        state.answers.clear();
+        state.submitted = false;
+        state.summary = null;
+        state.wrongIds = [];
+        state.retry = [];
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        refreshAll(false);
+        closeDrawer();
+      }
+
+      function refreshChrome() {
+        renderHeader();
+        renderToc();
+        renderScope();
+        renderActions();
+      }
+      function refreshAll(scrollTop) {
+        renderQuestions();
+        refreshChrome();
+        if (scrollTop) window.scrollTo({ top: 0 });
+      }
+
+      // ---------- Drawer ----------
+      const openBtn = $("openDrawer");
+      function openDrawer() {
+        document.body.classList.add("drawer-open");
+        openBtn.setAttribute("aria-expanded", "true");
+        const current = $("toc").querySelector('[aria-current="true"]');
+        if (current) current.scrollIntoView({ block: "center" });
+        $("closeDrawer").focus();
+      }
+      function closeDrawer() {
+        if (!document.body.classList.contains("drawer-open")) return;
+        document.body.classList.remove("drawer-open");
+        openBtn.setAttribute("aria-expanded", "false");
+      }
+      openBtn.addEventListener("click", openDrawer);
+      $("closeDrawer").addEventListener("click", closeDrawer);
+      $("backdrop").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDrawer();
+      });
+      $("clearAll").addEventListener("click", clearAll);
+      document.querySelectorAll(".segmented button").forEach((b) => {
+        b.addEventListener("click", () => setMode(b.dataset.mode));
+      });
+
+      // 让侧栏 sticky 偏移跟随实际页头高度
+      const header = $("appHeader");
+      const syncHeader = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+      if ("ResizeObserver" in window) new ResizeObserver(syncHeader).observe(header);
+      syncHeader();
+
+      load();
+      refreshAll(false);
+    })();
+  </script>
+</body>
+</html>
