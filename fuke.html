@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#131218" media="(prefers-color-scheme: dark)" />
+  <title>中医妇科学 · 理法方药速记</title>
+  <style>
+    :root {
+      --bg: #f6f4f1;
+      --surface: #ffffff;
+      --surface-2: #faf9f7;
+      --surface-3: #efece8;
+      --border: #e5e0da;
+      --border-strong: #d3ccc4;
+      --text: #1f1d24;
+      --text-2: #57535f;
+      --text-3: #8b8692;
+      --accent: #5a4a8c;
+      --accent-hover: #4a3c76;
+      --accent-soft: #ebe7f5;
+      --accent-ink: #ffffff;
+      --ok: #1d7a4b;
+      --ok-soft: #e3f2e9;
+      --bad: #bf3f2b;
+      --bad-soft: #fbe8e3;
+      --shadow-sm: 0 1px 2px rgba(31, 29, 36, 0.05);
+      --shadow-md: 0 8px 28px rgba(31, 29, 36, 0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --header-h: 64px;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131218;
+        --surface: #1b1a21;
+        --surface-2: #201f27;
+        --surface-3: #27252f;
+        --border: #2f2d38;
+        --border-strong: #403d4b;
+        --text: #e9e7ee;
+        --text-2: #aca8b6;
+        --text-3: #807c8a;
+        --accent: #a898e0;
+        --accent-hover: #bbaeea;
+        --accent-soft: rgba(168, 152, 224, 0.15);
+        --accent-ink: #17132a;
+        --ok: #50c48a;
+        --ok-soft: rgba(80, 196, 138, 0.14);
+        --bad: #ef7c66;
+        --bad-soft: rgba(239, 124, 102, 0.14);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.drawer-open { overflow: hidden; }
+    button { font: inherit; color: inherit; }
+    button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    svg { flex-shrink: 0; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Header ---------- */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub { margin: 0; font-size: 0.8rem; color: var(--text-3); line-height: 1.3; }
+    .header-stats {
+      display: flex; align-items: baseline; gap: 6px;
+      font-size: 0.85rem; color: var(--text-2);
+      white-space: nowrap;
+    }
+    .header-stats strong { font-size: 1rem; color: var(--text); font-weight: 600; }
+    .header-stats .sep { color: var(--border-strong); margin: 0 4px; }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--text-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .segmented button[aria-checked="true"] {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .progress-track { height: 3px; }
+    .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.35s ease; }
+
+    /* ---------- Shell ---------- */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3vw, 32px) 0;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* ---------- Sidebar / drawer ---------- */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      max-height: calc(100vh - var(--header-h) - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; }
+    .sidebar-head h2 { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text-3); }
+    .drawer-close { display: none; }
+    .toc { overflow-y: auto; padding: 0 10px 10px; overscroll-behavior: contain; }
+    .toc-item {
+      width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-2);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .toc-item:hover { background: var(--surface-2); color: var(--text); }
+    .toc-item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .toc-item .toc-label { flex: 1; min-width: 0; }
+    .toc-item .toc-count { font-size: 0.78rem; color: var(--text-3); font-weight: 400; }
+    .toc-item[aria-current="true"] .toc-count { color: var(--accent); }
+    .toc-all { margin-bottom: 4px; font-weight: 600; color: var(--text); }
+    .toc-chapter { margin-top: 10px; font-weight: 600; color: var(--text); font-size: 0.88rem; }
+    .toc-section { padding-left: 24px; font-size: 0.86rem; position: relative; }
+    .toc-dot {
+      position: absolute; left: 10px; top: 50%;
+      width: 6px; height: 6px; margin-top: -3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .toc-dot.partial { background: var(--accent); opacity: 0.55; }
+    .toc-dot.done { background: var(--ok); }
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-3);
+    }
+    .link-btn {
+      border: 0; background: transparent; padding: 6px 4px;
+      color: var(--text-3); font-size: 0.8rem; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .link-btn:hover { color: var(--bad); }
+    .backdrop {
+      position: fixed; inset: 0;
+      background: rgba(12, 10, 18, 0.42);
+      z-index: 40;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* ---------- Main ---------- */
+    .main { min-width: 0; max-width: 780px; width: 100%; }
+    .scope-card { padding: 4px 2px 14px; }
+    .scope-crumb { font-size: 0.82rem; color: var(--text-3); margin: 0 0 4px; }
+    .scope-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .scope-meta {
+      margin: 8px 0 0;
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
+      font-size: 0.86rem; color: var(--text-2);
+    }
+    .scope-meta .chip { display: inline-flex; align-items: center; gap: 6px; }
+    .scope-meta .chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .type-switch { margin-top: 14px; }
+    .type-switch.segmented button { padding: 6px 12px; }
+    .retry-banner {
+      margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+    .score-card {
+      margin-top: 16px;
+      display: flex; align-items: center; gap: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .score-ring { width: 64px; height: 64px; flex-shrink: 0; }
+    .score-ring circle { fill: none; stroke-width: 7; }
+    .score-ring .ring-bg { stroke: var(--surface-3); }
+    .score-ring .ring-fg { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .score-ring text { font-size: 15px; font-weight: 700; fill: var(--text); font-family: var(--sans); }
+    .score-text strong { display: block; font-size: 1.1rem; }
+    .score-text span { font-size: 0.86rem; color: var(--text-2); }
+
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin: 28px 2px 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head:first-child { margin-top: 4px; }
+    .sec-head h2 { margin: 0; font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+    .sec-head .sec-chapter { display: block; font-family: var(--sans); font-size: 0.78rem; font-weight: 400; color: var(--text-3); margin-bottom: 2px; }
+    .sec-head .sec-count { font-size: 0.8rem; color: var(--text-3); white-space: nowrap; }
+
+    /* ---------- Question card ---------- */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .q-no {
+      min-width: 26px; height: 24px; padding: 0 6px;
+      border-radius: 7px;
+      display: grid; place-items: center;
+      background: var(--surface-3);
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .q-card.is-correct .q-no { background: var(--ok-soft); color: var(--ok); }
+    .q-card.is-wrong .q-no { background: var(--bad-soft); color: var(--bad); }
+    .q-type { font-size: 0.78rem; color: var(--text-3); }
+    .q-stem { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.75; }
+    .d-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .q-stem .zx { font-weight: 700; }
+    .q-stem .ask { color: var(--text-2); }
+    .q-options { display: grid; gap: 8px; }
+    .opt {
+      width: 100%;
+      display: flex; align-items: flex-start; gap: 12px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.55;
+      transition: border-color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt:hover { border-color: var(--border-strong); }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+    }
+    .opt-text { flex: 1; padding-top: 1px; }
+    .opt-text .seg-zx { font-weight: 700; }
+    /* 只在“｜”处换行，证型/治法/方名各自保持完整 */
+    .opt-text > span:not(.bar), .compare .c-main > :not(.bar) { display: inline-block; }
+    .opt-text .bar { color: var(--text-3); margin: 0 0.45em; font-weight: 400; }
+    .opt-mark { flex-shrink: 0; width: 20px; height: 26px; display: grid; place-items: center; }
+    .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt.selected .opt-letter { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .opt.right { border-color: var(--ok); background: var(--ok-soft); }
+    .opt.right .opt-letter { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .opt.wrong .opt-letter { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+    .opt.key { border-color: var(--ok); border-style: dashed; }
+    .opt.key .opt-letter { border-color: var(--ok); color: var(--ok); }
+    .opt.right .opt-mark, .opt.key .opt-mark { color: var(--ok); }
+    .opt.wrong .opt-mark { color: var(--bad); }
+    .q-feedback { margin-top: 12px; font-size: 0.88rem; font-weight: 600; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.bad { color: var(--bad); }
+    .q-reveal[hidden], .q-feedback[hidden] { display: none; }
+    .q-note {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-3);
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+    .q-note b { color: var(--text); font-weight: 600; }
+    .compare { margin-top: 10px; }
+    .compare summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 4px 0;
+      list-style: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .compare summary::-webkit-details-marker { display: none; }
+    .compare summary svg { transition: transform 0.15s; }
+    .compare[open] summary svg { transform: rotate(90deg); }
+    .compare ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .compare li {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .compare li.current { border-color: var(--ok); background: var(--ok-soft); }
+    .compare .c-main b { font-weight: 700; }
+    .compare .c-main .bar { color: var(--text-3); margin: 0 0.4em; }
+    .compare .c-yd { color: var(--text-3); font-size: 0.82rem; margin-top: 2px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 0.85rem; }
+
+    /* ---------- Action bar ---------- */
+    .action-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      margin: 8px -4px 0;
+      padding: 12px 4px calc(16px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 70%, transparent);
+    }
+    .action-inner {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 10px 10px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .action-info { flex: 1; min-width: 0; font-size: 0.88rem; color: var(--text-2); line-height: 1.35; }
+    .action-info strong { color: var(--text); font-weight: 600; }
+    .action-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+    .empty { text-align: center; color: var(--text-3); padding: 48px 0; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 900px) {
+      :root { --radius: 14px; }
+      .header-inner { flex-wrap: wrap; gap: 10px 12px; padding-top: 10px; padding-bottom: 10px; }
+      .icon-btn { display: inline-flex; }
+      .brand-mark { display: none; }
+      .brand { flex: 1 1 calc(100% - 56px); }
+      .brand-title { font-size: 1.05rem; }
+      .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-stats { order: 3; flex: 1; font-size: 0.8rem; }
+      .segmented { order: 4; }
+      .segmented button { padding: 5px 12px; font-size: 0.82rem; }
+      .shell { display: block; padding-top: 16px; }
+      .sidebar {
+        position: fixed;
+        top: 0; bottom: 0; left: 0;
+        width: min(86vw, 340px);
+        max-height: none;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        border-left: 0;
+        z-index: 50;
+        transform: translateX(-102%);
+        transition: transform 0.25s ease;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: var(--shadow-md);
+      }
+      body.drawer-open .sidebar { transform: none; }
+      body.drawer-open .backdrop { opacity: 1; pointer-events: auto; }
+      .drawer-close { display: inline-flex; width: 34px; height: 34px; }
+      .toc-item { padding: 10px; }
+      .toc-item.toc-section { padding-left: 24px; }
+      .q-card { padding: 14px 14px 14px; }
+      .q-stem { font-size: 1rem; }
+      .opt { padding: 11px 12px; gap: 10px; }
+      .action-inner { padding: 8px 8px 8px 14px; gap: 8px; }
+      .action-info { font-size: 0.82rem; }
+      .btn { padding: 0 13px; }
+      .type-switch { display: flex; width: 100%; }
+      .type-switch button { flex: 1; }
+    }
+    @media (max-width: 420px) {
+      .header-stats .hide-xs { display: none; }
+    }
+    @media (max-width: 360px) {
+      .action-buttons .btn-secondary-xs { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <button class="icon-btn" id="openDrawer" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">妇</div>
+        <div class="brand-text">
+          <h1 class="brand-title">中医妇科学 · 理法方药</h1>
+          <p class="brand-sub" id="brandSub"></p>
+        </div>
+      </div>
+      <div class="header-stats num" id="headerStats"></div>
+      <div class="segmented" id="modeSwitch" role="radiogroup" aria-label="练习模式">
+        <button type="button" role="radio" data-mode="instant" aria-checked="true">即时验证</button>
+        <button type="button" role="radio" data-mode="exam" aria-checked="false">测试模式</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="目录">
+      <div class="sidebar-head">
+        <h2>目录</h2>
+        <button class="icon-btn drawer-close" id="closeDrawer" type="button" aria-label="关闭目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="toc" id="toc"></nav>
+      <div class="sidebar-foot">
+        <span>进度自动保存在本机</span>
+        <button class="link-btn" id="clearAll" type="button">清除记录</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="scope-card" id="scopeCard"></section>
+      <div id="questions"></div>
+      <div class="action-bar" id="actionBar">
+        <div class="action-inner">
+          <div class="action-info num" id="actionInfo"></div>
+          <div class="action-buttons" id="actionButtons"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <script type="application/json" id="quiz-data">{"chapters":[{"title":"月经病","diseases":[{"id":"yjxq","name":"月经先期","lead":"女，近 3 个周期月经均提前 10 天左右来潮。","rows":[{"zx":"脾气虚","yd":"经量多，色淡质稀，小腹空坠，脉缓弱。","zf":"健脾益气摄血","fang":"补中益气汤","note":"心脾两虚用归脾汤。"},{"zx":"肾气虚","yd":"经色淡黯质稀，腰酸，脉沉细。","zf":"补肾益气固冲","fang":"固阴煎","note":null},{"zx":"阳盛血热","yd":"量多，色红或紫、质稠，脉滑数。","zf":"清热凉血养阴","fang":"清经散","note":null},{"zx":"阴虚血热","yd":"量少、色红质稠，五心烦热，脉细数。","zf":"滋阴清热养血","fang":"两地汤","note":null},{"zx":"肝郁血热","yd":"经色紫红有块，乳胀口苦，脉弦数。","zf":"疏肝解郁清热","fang":"丹栀逍遥散","note":null}]},{"id":"yjhq","name":"月经后期","lead":"女，近 3 个周期月经均推迟 10 天左右来潮，已排除妊娠。","rows":[{"zx":"肾虚","yd":"经色淡黯质稀，腰酸，脉沉迟。","zf":"补肾填精养血","fang":"当归地黄饮","note":null},{"zx":"血虚","yd":"经色淡、质稀，面色萎黄，心悸，脉细弱。","zf":"益气养血，补肾填精","fang":"大补元煎","note":null},{"zx":"虚寒","yd":"小腹冷痛，喜暖喜按，经色淡红质稀。","zf":"温经散寒养血","fang":"《金匮》温经汤或艾附暖宫丸","note":null},{"zx":"实寒","yd":"小腹冷痛，畏寒，经色黯而有块。","zf":"温经散寒活血","fang":"《良方》温经汤","note":null},{"zx":"气滞","yd":"经色黯红有块，小腹胀满，情志抑郁，脉弦。","zf":"开郁行气和血","fang":"乌药汤","note":null},{"zx":"痰湿","yd":"经色淡、质黏，形体肥胖，带下多，苔白腻，脉滑。","zf":"燥湿化痰活血","fang":"二陈汤加当归、川芎","note":null}]},{"id":"yjxhwdq","name":"月经先后无定期","lead":"女，近 3 个周期月经时而提前、时而延后 7 天以上。","rows":[{"zx":"肝郁","yd":"经色黯红有块，胸胁或乳房胀痛，脉弦。","zf":"疏肝理脾和血","fang":"逍遥散","note":null},{"zx":"肾虚","yd":"经量少、色淡质稀，腰酸，小腹空坠，脉沉细弱。","zf":"补肾益精固冲","fang":"固阴煎","note":null},{"zx":"肝郁兼肾虚","yd":"乳胀兼腰酸、疲惫，脉弦细。","zf":"疏肝补肾养血","fang":"定经汤加炒香附、炒续断、怀牛膝","note":null}]},{"id":"yjgd","name":"月经过多","lead":"女，月经周期正常，近几个周期经量明显增多。","rows":[{"zx":"气虚","yd":"经色淡红质稀，神疲气短，脉细弱。","zf":"补气升阳固冲","fang":"举元煎","note":null},{"zx":"血热","yd":"色鲜红或深红，质稠，心烦便干，舌红绛，脉滑数。","zf":"清热凉血固冲","fang":"保阴煎","note":"有块加炒蒲黄、茜草根、三七。"},{"zx":"血瘀","yd":"色紫黑有块，块下腹痛减，舌紫黯，脉涩。","zf":"活血化瘀固冲","fang":"失笑散","note":null}]},{"id":"yjgs","name":"月经过少","lead":"女，月经周期基本正常，近几个周期经量明显减少，甚或点滴即净。","rows":[{"zx":"肾虚","yd":"色淡黯，腰骶酸，夜尿多，脉沉细。","zf":"补肾益精养血","fang":"归肾丸","note":null},{"zx":"血虚","yd":"色淡红质稀，面色萎黄，心悸，脉细弱。","zf":"补气养血和血","fang":"滋血汤","note":null},{"zx":"血瘀","yd":"色黯红有小块，小腹胀痛，块下痛减，脉涩。","zf":"活血化瘀养血","fang":"桃红四物汤","note":null},{"zx":"痰湿","yd":"经色淡红、质黏，体胖，带下多，脉滑。","zf":"燥湿化痰活血","fang":"苍附导痰丸合佛手散","note":null}]},{"id":"jqyc","name":"经期延长","lead":"女，月经周期基本正常，近几个周期行经 10 天左右方净。","rows":[{"zx":"气虚","yd":"经量多，色淡质稀，神疲，脉沉细弱。","zf":"补气健脾止血","fang":"举元煎","note":null},{"zx":"虚热","yd":"量不多，色鲜红或紫红、质稠，颧红，五心烦热，脉细数。","zf":"养阴清热止血","fang":"两地汤合二至丸","note":null},{"zx":"血瘀","yd":"色紫黯有块，行经涩滞，小腹痛，脉沉弦涩。","zf":"活血化瘀理冲","fang":"桃红四物汤合失笑散","note":null}]},{"id":"bl","name":"崩漏","lead":"女，经血非时而下，周期、经期、经量严重紊乱。","rows":[{"zx":"肾阴虚","yd":"量多或淋漓，鲜红质稠。腰酸、耳鸣、心烦。舌偏红少苔，脉细数。","zf":"滋肾益阴，止血调经","fang":"左归丸去川牛膝，合二至丸","note":null},{"zx":"肾阳虚","yd":"量多或淋漓，色淡质清。畏寒肢冷，小便清长。舌淡苔薄白，脉沉细。","zf":"温肾固冲，止血调经","fang":"右归丸去肉桂","note":"可加补骨脂、淫羊藿。"},{"zx":"肾气虚","yd":"暴下与淋漓交替，淡红或淡黯质稀。小腹空坠，腰酸。舌淡黯苔白润，脉沉弱。","zf":"补益肾气，固冲止血","fang":"加减苁蓉菟丝子丸","note":"可去当归，加黄芪、党参、阿胶。"},{"zx":"脾虚","yd":"暴下继而淋漓，色淡质薄。气短神疲，面浮肢肿。舌淡苔薄白，脉弱或沉细。","zf":"补气摄血，固冲止崩","fang":"固本止崩汤","note":null},{"zx":"虚热","yd":"量少淋漓，鲜红质稠。心烦潮热，便燥。舌红苔薄黄，脉细数。","zf":"养阴清热，固冲止血","fang":"上下相资汤","note":null},{"zx":"实热","yd":"暴下或淋漓骤增，深红或鲜红，稠而有块。烦渴便结。舌红苔黄，脉滑数。","zf":"清热凉血，止血调经","fang":"清热固经汤","note":null},{"zx":"血瘀","yd":"时下时止，或停闭数月后骤崩，紫黑有块，小腹痛。舌紫黯或有瘀点，脉涩或细弦。","zf":"活血化瘀，固冲止血","fang":"逐瘀止血汤","note":null}]},{"id":"bj","name":"闭经","lead":"女，月经停闭 6 个月以上，已排除妊娠。","rows":[{"zx":"肾气亏虚","yd":"初潮迟，或量少渐闭，腰酸耳鸣，脉沉细。","zf":"补益肾气，调理冲任","fang":"加减苁蓉菟丝子丸","note":"精血不足可用归肾丸加味。"},{"zx":"气血虚弱","yd":"月经渐少而闭，头晕心悸，面色萎黄，毛发失泽。","zf":"补气健脾，养血调经","fang":"人参养荣汤","note":null},{"zx":"阴虚血燥","yd":"量少渐闭，五心烦热，颧红盗汗，舌红少苔，脉细数。","zf":"养阴清热，润燥调经","fang":"加减一阴煎","note":null},{"zx":"气滞血瘀","yd":"停经伴胸胁胀满、少腹胀痛拒按，舌有瘀点，脉涩。","zf":"理气活血，祛瘀通经","fang":"血府逐瘀汤","note":null},{"zx":"痰湿阻滞","yd":"形体肥胖，胸闷痰多，带多色白，苔白腻，脉滑。","zf":"化痰除湿，活血调经","fang":"丹溪治痰湿方或苍附导痰丸","note":null}]},{"id":"tj","name":"痛经","lead":"女，经期或经行前后周期性小腹疼痛。","rows":[{"zx":"气滞血瘀","yd":"经前或经初胀痛拒按，兼乳胀，块下痛减，脉弦。","zf":"理气行滞，化瘀止痛","fang":"膈下逐瘀汤","note":null},{"zx":"寒湿凝滞","yd":"经行冷痛，得热则舒，血紫黯有块，形寒肢冷。","zf":"温经散寒除湿，化瘀止痛","fang":"少腹逐瘀汤","note":null},{"zx":"湿热瘀阻","yd":"小腹灼热胀痛、拒按，平素带黄，苔黄腻。","zf":"清热除湿，化瘀止痛","fang":"清热调血汤","note":null},{"zx":"阳虚内寒","yd":"经期或经后冷痛，喜温喜按，腰酸，小便清长。","zf":"温经扶阳，暖宫止痛","fang":"《金匮》温经汤","note":null},{"zx":"气血虚弱","yd":"经期或经后隐痛、空坠，喜按，经量少而色淡，心悸。","zf":"益气养血，调经止痛","fang":"圣愈汤","note":null},{"zx":"肝肾亏损","yd":"经期或经后绵绵作痛，腰膝酸软，头晕耳鸣。","zf":"益肾养肝，缓急止痛","fang":"调肝汤","note":null}]},{"id":"jjqhzz","name":"绝经前后诸证","lead":"女，正值绝经前后。","rows":[{"zx":"肾阴虚","yd":"烘热汗出，五心烦热，腰膝酸痛，舌红少苔，脉细数。","zf":"滋肾养阴，佐以潜阳","fang":"左归丸合二至丸","note":null},{"zx":"肾阳虚","yd":"畏寒肢冷，面浮肢肿，夜尿多，便溏，舌淡胖，脉沉细弱。","zf":"温肾扶阳","fang":"右归丸","note":null},{"zx":"肾阴阳两虚","yd":"烘热汗出与畏寒交替，兼腰背冷痛，脉沉弱。","zf":"阴阳双补","fang":"二仙汤合二至丸","note":null},{"zx":"肾虚肝郁","yd":"烘热汗出伴烦躁易怒或抑郁，乳房胁肋胀痛，脉细弦数。","zf":"滋肾养阴，疏肝解郁","fang":"滋水清肝饮","note":null},{"zx":"心肾不交","yd":"烘热汗出兼心悸、失眠多梦，舌红，脉细数。","zf":"滋阴降火，补肾宁心","fang":"天王补心丹","note":null}]},{"id":"jdfl","name":"经断复来","lead":"女，自然绝经满 1 年后再次出现阴道出血。","rows":[{"zx":"肾阴亏虚","yd":"量少、鲜红质稠，潮热盗汗。","zf":"滋阴清热，安冲止血","fang":"知柏地黄汤","note":null},{"zx":"脾虚肝郁","yd":"量少、色淡质稀，气短胁胀。","zf":"健脾调肝，安冲止血","fang":"安老汤","note":null},{"zx":"湿热下注","yd":"量多，色红或紫红，带黄有臭味，阴痒。","zf":"清热利湿，凉血止血","fang":"易黄汤合四妙丸","note":null},{"zx":"湿毒瘀结","yd":"出血淋漓，杂色带下、秽臭，低热。","zf":"利湿解毒，化瘀散结","fang":"萆薢渗湿汤合桂枝茯苓丸","note":null}]}]},{"title":"带下病","diseases":[{"id":"dxgd","name":"带下过多","lead":"女，带下量明显增多。","rows":[{"zx":"脾虚","yd":"白或淡黄，稀薄无臭，便溏浮肿，脉缓弱。","zf":"健脾益气，升阳除湿","fang":"完带汤","note":"湿郁化热、色黄黏臭用易黄汤。"},{"zx":"肾阳虚","yd":"色白清冷，稀薄淋漓，腰酸，夜尿多，脉沉迟。","zf":"温肾培元，固涩止带","fang":"内补丸","note":null},{"zx":"阴虚夹湿","yd":"色黄或赤白相兼，黏稠有味，阴部灼痒，烘热，脉细略数。","zf":"滋肾益阴，清热利湿","fang":"知柏地黄汤","note":null},{"zx":"湿热下注","yd":"色黄或脓性，黏稠有臭，阴痒，苔黄腻。","zf":"清利湿热止带","fang":"止带方","note":"肝经湿热用龙胆泻肝汤，湿浊偏甚用萆薢渗湿汤加味。"},{"zx":"热毒蕴结","yd":"黄绿如脓或五色杂下，秽臭，腹痛，脉滑数。","zf":"清热解毒除湿","fang":"五味消毒饮","note":"外洗可用蛇床子散。"}]},{"id":"dxgs","name":"带下过少","lead":"女，带下量明显减少。","rows":[{"zx":"肝肾亏损","yd":"带下量少，阴部干涩，兼腰酸耳鸣，舌红少津。","zf":"滋补肝肾，益精养血","fang":"左归丸","note":null},{"zx":"血枯瘀阻","yd":"量少干涩，情志抑郁，乳胀，小腹痛拒按，舌有瘀斑。","zf":"补血益精，活血化瘀","fang":"小营煎","note":null}]}]},{"title":"妊娠病","diseases":[{"id":"rsez","name":"妊娠恶阻","lead":"女，妊娠期间恶心呕吐严重，甚则食入即吐。","rows":[{"zx":"脾胃虚弱","yd":"吐清涎或食糜，口淡，舌淡苔白，脉缓滑无力。","zf":"健脾和胃，降逆止呕","fang":"香砂六君子汤","note":"夹痰饮用小半夏加茯苓汤加味。"},{"zx":"肝胃不和","yd":"吐酸水或苦水，口苦，胸胁满闷，脉弦滑。","zf":"清肝和胃，降逆止呕","fang":"加味温胆汤","note":null},{"zx":"气阴两虚","yd":"持续呕吐，食难入，消瘦，甚则吐血样物。","zf":"益气养阴，和胃止呕","fang":"生脉散合增液汤加陈皮、竹茹、芦根","note":null}]},{"id":"tl","name":"胎漏、胎动不安","lead":"女，妊娠期间阴道少量出血，或伴腰酸、腹痛、小腹坠胀。","rows":[{"zx":"肾虚","yd":"流血淡黯，腰酸腹坠，夜尿多，尺脉弱。","zf":null,"fang":"寿胎丸","note":"偏阳虚用补肾安胎饮。"},{"zx":"气血虚弱","yd":"血色淡红、质稀，空坠，神疲心悸。","zf":null,"fang":"胎元饮去当归，加黄芪、阿胶","note":null},{"zx":"血热","yd":"血色鲜红，心烦，手足心热，口干便结。","zf":null,"fang":"保阴煎加苎麻根","note":null},{"zx":"血瘀","yd":"素有癥积，或跌仆后腹痛、下血黯红。","zf":null,"fang":"寿胎丸加党参、白术、丹参，或圣愈汤加菟丝子、续断","note":null}]},{"id":"ht","name":"滑胎","lead":"","rows":[{"zx":"肾虚","yd":null,"zf":null,"fang":"补肾固冲丸","note":"偏阳虚用肾气丸加味。"},{"zx":"气血虚弱","yd":null,"zf":null,"fang":"泰山磐石散","note":"孕后胎漏去川芎，加阿胶、菟丝子、覆盆子。"},{"zx":"血热","yd":null,"zf":null,"fang":"保阴煎加味","note":"肾虚而阴虚火旺者可用保阴煎加味。"},{"zx":"血瘀","yd":null,"zf":null,"fang":"桂枝茯苓丸加味","note":"用于孕前消癥，拟孕时停药。"}]}]},{"title":"产后病","diseases":[{"id":"chfr","name":"产后发热","lead":"产妇，产褥期内发热持续不退。","rows":[{"zx":"感染邪毒","yd":"高热寒战，恶露秽臭，小腹拒按。","zf":"清热解毒，凉血化瘀","fang":"五味消毒饮合失笑散","note":null},{"zx":"外感","yd":"恶寒发热，无汗，脉浮紧。","zf":"养血疏风","fang":"荆防四物汤","note":"风热用银翘散，少阳证用小柴胡汤。"},{"zx":"血虚","yd":"低热自汗，恶露少而淡，脉细弱。","zf":"补血益气","fang":"八珍汤","note":null},{"zx":"血瘀","yd":"寒热时作，恶露少、紫黯有块，小腹拒按。","zf":"活血化瘀，和营除热","fang":"生化汤","note":null}]},{"id":"chft","name":"产后腹痛","lead":"产妇，产褥期内小腹疼痛。","rows":[{"zx":"血虚","yd":"隐痛，喜温喜按，恶露少而淡。","zf":"补气养血，缓急止痛","fang":"肠宁汤","note":"兼寒用当归建中汤。"},{"zx":"血瘀","yd":"刺痛或冷痛，拒按，恶露紫黯有块。","zf":"活血理气，化瘀止痛","fang":"生化汤","note":null}]},{"id":"elbj","name":"产后恶露不绝","lead":"产妇，产后血性恶露持续 10 天以上仍未干净。","rows":[{"zx":"气虚","yd":"量多，淡稀无臭，神疲，小腹空坠。","zf":"补气摄血固冲","fang":"补中益气汤","note":null},{"zx":"血热","yd":"色红或深红，质稠，有臭味，口燥。","zf":"辨虚实清热止血","fang":"虚热用两地汤合二至丸，实热用保阴煎","note":null},{"zx":"血瘀","yd":"时多时少，紫黯有块，块下痛减。","zf":"活血化瘀止血","fang":"生化汤","note":null}]},{"id":"chst","name":"产后身痛","lead":"产妇，产后出现身体疼痛。","rows":[{"zx":"血虚","yd":"关节酸楚、麻木。","zf":null,"fang":"黄芪桂枝五物汤","note":null},{"zx":"肾虚","yd":"腰背或足跟痛。","zf":null,"fang":"养荣壮肾汤","note":null},{"zx":"风寒湿","yd":"疼痛游走或重着，恶风寒。","zf":null,"fang":"独活寄生汤","note":null},{"zx":"血瘀","yd":"刺痛，按之加重。","zf":null,"fang":"身痛逐瘀汤","note":null}]},{"id":"chxy","name":"产后血晕","lead":"产妇，产后突发昏晕。","rows":[{"zx":"血虚气脱（脱证）","yd":"失血多，目闭口开，手撒肢冷，冷汗脉微。","zf":"益气固脱","fang":"独参汤","note":null},{"zx":"瘀阻气闭（闭证）","yd":"恶露不下，小腹拒按，神昏口噤，双手握拳。","zf":"行血逐瘀","fang":"夺命散","note":null}]}]},{"title":"妇科杂病","diseases":[{"id":"zj","name":"癥瘕","lead":"女，小腹有结块。","rows":[{"zx":"气滞血瘀","yd":"小腹结块胀满，经血色黯有块，脉沉弦涩。","zf":"行气活血，化瘀消癥","fang":"香棱丸","note":"体壮实者用大黄䗪虫丸。"},{"zx":"痰湿瘀结","yd":"结块触之不坚，带多，苔白厚腻。","zf":"化痰除湿，活血消癥","fang":"苍附导痰丸合桂枝茯苓丸","note":null},{"zx":"湿热瘀阻","yd":"结块触痛，带黄脓或赤白，苔黄腻。","zf":"清热利湿，化瘀消癥","fang":"大黄牡丹汤","note":null},{"zx":"肾虚血瘀","yd":"结块触痛，兼腰酸、膝软、耳鸣。","zf":"补肾活血，消癥散结","fang":"肾气丸合桂枝茯苓丸","note":null}]},{"id":"jxpqy","name":"急性盆腔炎","lead":"女，宫颈举痛、子宫压痛或附件区压痛，急性起病。","rows":[{"zx":"热毒炽盛","yd":"高热寒战，下腹拒按，带下黄脓秽臭，舌红绛、脉滑数。","zf":"清热解毒，利湿排脓","fang":"五味消毒饮合大黄牡丹汤","note":null},{"zx":"湿热瘀结","yd":"热势起伏，带下黄稠，小腹痛，苔黄厚，脉弦滑。","zf":"清热利湿，化瘀止痛","fang":"仙方活命饮","note":null}]},{"id":"pqyhyz","name":"盆腔炎性疾病后遗症","lead":"女，既往有盆腔炎性疾病史。","rows":[{"zx":"湿热蕴结","yd":"少腹隐痛，劳累加重，低热起伏，带下黄稠，苔黄腻。","zf":"清热利湿，化瘀止痛","fang":"银甲丸","note":null},{"zx":"气滞血瘀","yd":"少腹胀痛或刺痛，块下痛减，经前抑郁、乳胀，脉弦涩。","zf":"活血化瘀，理气止痛","fang":"膈下逐瘀汤","note":null},{"zx":"寒湿凝滞","yd":"小腹冷痛，得热痛缓，经迟量少，苔白腻，脉沉迟。","zf":"祛寒除湿，化瘀止痛","fang":"少腹逐瘀汤","note":null},{"zx":"气虚血瘀","yd":"下腹痛或结块，神疲乏力，食少，脉弦细无力。","zf":"益气健脾，化瘀止痛","fang":"理冲汤","note":null},{"zx":"肾虚血瘀","yd":"下腹痛或结块，兼腰膝酸软、头晕耳鸣，舌有瘀点。","zf":"温肾助阳，活血止痛","fang":"温胞饮合失笑散","note":null}]},{"id":"byz","name":"不孕症","lead":"女，有正常性生活、未避孕满 1 年仍未受孕。","rows":[{"zx":"肾气虚","yd":"初潮迟，经乱或经闭，腰酸，夜尿多。","zf":"补肾益气，温养冲任","fang":"毓麟珠","note":null},{"zx":"肾阳虚","yd":"经后期、色淡质稀，性欲淡漠，便溏。","zf":"温肾助阳","fang":"右归丸","note":null},{"zx":"肾阴虚","yd":"经先期、量少色红质稠，五心烦热。","zf":"补肾益精，滋阴养血","fang":"养精种玉汤","note":null},{"zx":"肝郁","yd":"经先后无定期，抑郁乳胀，脉弦。","zf":"疏肝解郁养血","fang":"开郁种玉汤","note":null},{"zx":"痰湿内阻","yd":"经后期或闭经，形体肥胖，带下多，苔白腻。","zf":"燥湿化痰理气","fang":"苍附导痰丸合佛手散","note":null},{"zx":"瘀滞胞宫","yd":"经后期，色紫黑有块，痛经，脉弦涩。","zf":"活血化瘀助孕","fang":"桂枝茯苓丸","note":null}]},{"id":"yt","name":"阴挺","lead":"女，子宫下移，甚则挺出阴户。","rows":[{"zx":"气虚下陷","yd":"劳则加剧，小腹下坠，少气乏力。","zf":"补气升提","fang":"补中益气汤","note":null},{"zx":"肾虚不固","yd":"脱出兼腰膝酸软、耳鸣、夜尿频。","zf":"补肾固脱","fang":"大补元煎","note":null}]}]}]}</script>
+  <script>
+    (() => {
+      const DATA = JSON.parse(document.getElementById("quiz-data").textContent);
+      const STORAGE_KEY = "fuke-quiz:progress:v1";
+      const TYPE_NAME = { 1: "由症辨证", 2: "由证选方" };
+
+      // ---------- Data index ----------
+      const CHAPTERS = DATA.chapters;
+      const DISEASES = [];
+      const ROWS = new Map(); // "did:i" -> { d, i, r }
+      const QUESTIONS = new Map();
+      CHAPTERS.forEach((ch, ci) => {
+        ch.key = `ch${ci}`;
+        ch.diseases.forEach((d) => {
+          d.chapter = ch;
+          d.hasZf = d.rows.some((r) => r.zf);
+          d.questions = [];
+          DISEASES.push(d);
+          d.rows.forEach((r, i) => ROWS.set(`${d.id}:${i}`, { d, i, r }));
+          let n = 0;
+          d.rows.forEach((r, i) => {
+            if (r.yd) d.questions.push({ id: `${d.id}-a${i + 1}`, type: 1, d, i, key: `${d.id}:${i}`, no: ++n });
+          });
+          d.rows.forEach((r, i) => {
+            d.questions.push({ id: `${d.id}-b${i + 1}`, type: 2, d, i, key: `${d.id}:${i}`, no: ++n });
+          });
+          d.questions.forEach((q) => QUESTIONS.set(q.id, q));
+        });
+      });
+      const TOTAL = QUESTIONS.size;
+
+      // ---------- State ----------
+      const state = {
+        mode: "instant",
+        scope: "all", // all | ch:<key> | d:<id>
+        qtype: "all", // all | 1 | 2
+        answers: new Map(), // qid -> { sel: rowKey, status }
+        opts: new Map(), // qid -> [rowKey...]（打乱后的选项顺序，持久化）
+        submitted: false,
+        summary: null,
+        wrongIds: [],
+        retry: [],
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      const ICON = {
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        cross: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+        chev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+      };
+
+      // ---------- Options ----------
+      const shuffle = (arr) => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      // 选项各段：由症辨证 = 证型｜治法｜代表方；由证选方 = 治法｜代表方（原表无治法时省略）
+      function optionParts(q, key) {
+        const { r } = ROWS.get(key);
+        const parts = [];
+        if (q.type === 1) parts.push({ cls: "seg-zx", text: r.zx });
+        if (q.d.hasZf) parts.push({ cls: "", text: r.zf || "" });
+        parts.push({ cls: "", text: r.fang });
+        return parts;
+      }
+      const optionText = (q, key) => optionParts(q, key).map((p) => p.text).join("｜");
+
+      // 干扰项：先取同病其他证型；不足 4 个时依次用他病同名证型、同章证型、全部证型补足
+      function generateOptions(q) {
+        const usable = (key) => !q.d.hasZf || ROWS.get(key).r.zf;
+        const zx = q.d.rows[q.i].zx;
+        const all = [...ROWS.keys()].filter((k) => k !== q.key && usable(k));
+        const tiers = [
+          all.filter((k) => ROWS.get(k).d === q.d),
+          all.filter((k) => ROWS.get(k).d !== q.d && ROWS.get(k).r.zx === zx),
+          all.filter((k) => ROWS.get(k).d !== q.d && ROWS.get(k).d.chapter === q.d.chapter),
+          all,
+        ];
+        const seen = new Set([optionText(q, q.key)]);
+        const picks = [];
+        for (const tier of tiers) {
+          for (const k of shuffle(tier)) {
+            if (picks.length >= 4) break;
+            const t = optionText(q, k);
+            if (seen.has(t)) continue;
+            seen.add(t);
+            picks.push(k);
+          }
+        }
+        return shuffle([q.key, ...picks]);
+      }
+      function getOptions(q) {
+        if (!state.opts.has(q.id)) state.opts.set(q.id, generateOptions(q));
+        return state.opts.get(q.id);
+      }
+
+      // ---------- Persistence ----------
+      function save() {
+        try {
+          const answers = {};
+          state.answers.forEach((a, id) => { if (a.sel) answers[id] = a; });
+          const opts = {};
+          state.opts.forEach((keys, id) => { opts[id] = keys; });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            v: 1,
+            mode: state.mode,
+            scope: state.scope,
+            qtype: state.qtype,
+            submitted: state.submitted,
+            summary: state.summary,
+            wrongIds: state.wrongIds,
+            retry: state.retry,
+            answers,
+            opts,
+          }));
+        } catch (e) {
+          /* 存储不可用时静默忽略 */
+        }
+      }
+      function load() {
+        let saved;
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        } catch (e) {
+          return;
+        }
+        if (!saved || saved.v !== 1) return;
+        if (saved.mode === "instant" || saved.mode === "exam") state.mode = saved.mode;
+        if (typeof saved.scope === "string" && scopeExists(saved.scope)) state.scope = saved.scope;
+        if (["all", "1", "2"].includes(saved.qtype)) state.qtype = saved.qtype;
+        Object.entries(saved.opts || {}).forEach(([id, keys]) => {
+          const q = QUESTIONS.get(id);
+          if (!q || !Array.isArray(keys) || !keys.includes(q.key)) return;
+          if (!keys.every((k) => ROWS.has(k))) return;
+          state.opts.set(id, keys);
+        });
+        Object.entries(saved.answers || {}).forEach(([id, a]) => {
+          const q = QUESTIONS.get(id);
+          if (!q || !a || !state.opts.has(id) || !state.opts.get(id).includes(a.sel)) return;
+          const status = a.status === "correct" || a.status === "incorrect" ? a.status : "pending";
+          state.answers.set(id, { sel: a.sel, status });
+        });
+        if (Array.isArray(saved.retry)) {
+          state.retry = saved.retry
+            .map((r) => ({ round: r.round, ids: (r.ids || []).filter((id) => QUESTIONS.has(id)) }))
+            .filter((r) => r.ids.length);
+        }
+        if (state.mode === "exam" && saved.submitted && saved.summary) {
+          state.submitted = true;
+          state.summary = saved.summary;
+          state.wrongIds = (saved.wrongIds || []).filter((id) => QUESTIONS.has(id));
+        }
+      }
+      function scopeExists(scope) {
+        if (scope === "all") return true;
+        if (scope.startsWith("ch:")) return CHAPTERS.some((c) => c.key === scope.slice(3));
+        if (scope.startsWith("d:")) return DISEASES.some((d) => d.id === scope.slice(2));
+        return false;
+      }
+
+      // ---------- Scope helpers ----------
+      function diseasesInScope() {
+        if (state.scope.startsWith("ch:")) return CHAPTERS.find((c) => c.key === state.scope.slice(3)).diseases;
+        if (state.scope.startsWith("d:")) return DISEASES.filter((d) => d.id === state.scope.slice(2));
+        return DISEASES;
+      }
+      const typeOk = (q) => state.qtype === "all" || String(q.type) === state.qtype;
+      function visibleGroups() {
+        const top = state.retry[state.retry.length - 1];
+        if (top) {
+          const ids = new Set(top.ids);
+          return DISEASES.map((d) => ({ d, questions: d.questions.filter((q) => ids.has(q.id)) })).filter((g) => g.questions.length);
+        }
+        return diseasesInScope()
+          .map((d) => ({ d, questions: d.questions.filter(typeOk) }))
+          .filter((g) => g.questions.length);
+      }
+      const visibleQuestions = () => visibleGroups().flatMap((g) => g.questions);
+
+      function tally(questions) {
+        let done = 0, correct = 0, wrong = 0;
+        questions.forEach((q) => {
+          const a = state.answers.get(q.id);
+          if (a && a.sel) done += 1;
+          if (a && a.status === "correct") correct += 1;
+          if (a && a.status === "incorrect") wrong += 1;
+        });
+        return { done, correct, wrong, total: questions.length };
+      }
+
+      // ---------- Header ----------
+      const t1Count = [...QUESTIONS.values()].filter((q) => q.type === 1).length;
+      $("brandSub").textContent = `${DISEASES.length} 病 · ${TOTAL} 题（由症辨证 ${t1Count} · 由证选方 ${TOTAL - t1Count}）`;
+      function renderHeader() {
+        const all = tally([...QUESTIONS.values()]);
+        const graded = all.correct + all.wrong;
+        const stats = $("headerStats");
+        stats.innerHTML = "";
+        stats.append(el("span", "", "已做"), el("strong", "", String(all.done)), el("span", "", `/ ${all.total}`));
+        if (graded) {
+          const extra = el("span", "hide-xs");
+          extra.append(el("span", "sep", "·"), el("span", "", "正确率 "), el("strong", "", `${Math.round((all.correct / graded) * 100)}%`));
+          stats.append(extra);
+        }
+        $("progressFill").style.width = `${(all.done / all.total) * 100}%`;
+        $("modeSwitch").querySelectorAll("button").forEach((b) => {
+          b.setAttribute("aria-checked", String(b.dataset.mode === state.mode));
+        });
+      }
+
+      // ---------- Sidebar ----------
+      function tocButton(cls, label, questions, scope, withDot) {
+        const b = el("button", `toc-item ${cls}`);
+        b.type = "button";
+        b.dataset.scope = scope;
+        const t = tally(questions);
+        if (withDot) {
+          const dot = t.done === t.total ? "done" : t.done ? "partial" : "";
+          b.append(el("span", `toc-dot ${dot}`));
+        }
+        b.append(el("span", "toc-label", label), el("span", "toc-count num", `${t.done}/${t.total}`));
+        if (!state.retry.length && state.scope === scope) b.setAttribute("aria-current", "true");
+        return b;
+      }
+      function renderToc() {
+        const toc = $("toc");
+        toc.innerHTML = "";
+        toc.append(tocButton("toc-all", "全部疾病", [...QUESTIONS.values()], "all"));
+        CHAPTERS.forEach((ch) => {
+          toc.append(tocButton("toc-chapter", ch.title, ch.diseases.flatMap((d) => d.questions), `ch:${ch.key}`));
+          ch.diseases.forEach((d) => {
+            toc.append(tocButton("toc-section", `${d.name}（${d.rows.length} 证）`, d.questions, `d:${d.id}`, true));
+          });
+        });
+      }
+      $("toc").addEventListener("click", (e) => {
+        const b = e.target.closest(".toc-item");
+        if (!b) return;
+        setScope(b.dataset.scope);
+        closeDrawer();
+      });
+
+      // ---------- Scope header ----------
+      function scopeInfo() {
+        const top = state.retry[state.retry.length - 1];
+        if (top) return { crumb: "错题再练", title: `第 ${top.round} 轮 · ${top.ids.length} 道错题` };
+        if (state.scope.startsWith("ch:")) {
+          const ch = CHAPTERS.find((c) => c.key === state.scope.slice(3));
+          return { crumb: "按章练习", title: ch.title };
+        }
+        if (state.scope.startsWith("d:")) {
+          const d = DISEASES.find((x) => x.id === state.scope.slice(2));
+          return { crumb: d.chapter.title, title: d.name };
+        }
+        return { crumb: "全部章节", title: "全部疾病" };
+      }
+      function renderScope() {
+        const card = $("scopeCard");
+        card.innerHTML = "";
+        const info = scopeInfo();
+        card.append(el("p", "scope-crumb", info.crumb), el("h2", "scope-title", info.title));
+        const t = tally(visibleQuestions());
+        const meta = el("div", "scope-meta num");
+        const chip = (color, text) => {
+          const c = el("span", "chip");
+          const dot = el("i");
+          dot.style.background = color;
+          c.append(dot, document.createTextNode(text));
+          return c;
+        };
+        meta.append(chip("var(--border-strong)", `${t.total} 题`), chip("var(--text-2)", `已作答 ${t.done}`));
+        if (state.mode === "instant" || state.submitted) {
+          meta.append(chip("var(--ok)", `答对 ${t.correct}`), chip("var(--bad)", `答错 ${t.wrong}`));
+        }
+        card.append(meta);
+
+        if (!state.retry.length) {
+          const sw = el("div", "segmented type-switch");
+          sw.setAttribute("role", "radiogroup");
+          sw.setAttribute("aria-label", "题型");
+          [["all", "全部题型"], ["1", "由症辨证"], ["2", "由证选方"]].forEach(([v, label]) => {
+            const b = el("button", "", label);
+            b.type = "button";
+            b.setAttribute("role", "radio");
+            b.setAttribute("aria-checked", String(state.qtype === v));
+            b.addEventListener("click", () => setType(v));
+            sw.append(b);
+          });
+          card.append(sw);
+        } else {
+          const banner = el("div", "retry-banner");
+          banner.append(el("span", "", "只显示上一轮做错的题目，已清空它们的作答并重新打乱选项。"));
+          const back = el("button", "btn btn-sm");
+          back.type = "button";
+          back.innerHTML = `${ICON.back}<span>返回</span>`;
+          back.addEventListener("click", goBack);
+          banner.append(back);
+          card.append(banner);
+        }
+
+        if (state.mode === "exam" && state.submitted && state.summary) {
+          const { correct, total } = state.summary;
+          const pct = total ? Math.round((correct / total) * 100) : 0;
+          const r = 26, c = 2 * Math.PI * r;
+          const score = el("div", "score-card");
+          score.innerHTML = `
+            <svg class="score-ring" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-bg" cx="32" cy="32" r="${r}"></circle>
+              <circle class="ring-fg" cx="32" cy="32" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct / 100)}"></circle>
+              <text x="32" y="37" text-anchor="middle">${pct}%</text>
+            </svg>`;
+          const text = el("div", "score-text num");
+          text.append(
+            el("strong", "", `答对 ${correct} / ${total} 题`),
+            el("span", "", state.wrongIds.length ? `有 ${state.wrongIds.length} 道错题，可点击下方“错题再练”。` : "全部答对。")
+          );
+          score.append(text);
+          card.append(score);
+        }
+      }
+
+      // ---------- Question cards ----------
+      const cardRefs = new Map();
+
+      function buildStem(q) {
+        const r = q.d.rows[q.i];
+        const p = el("p", "q-stem");
+        p.append(el("span", "d-tag", `【${q.d.name}】`));
+        const ask = q.d.hasZf ? (q.type === 1 ? "其证型、治法、代表方是？" : "其治法、代表方是？") : (q.type === 1 ? "其证型、代表方是？" : "其代表方是？");
+        if (q.type === 1) {
+          p.append(document.createTextNode(`${q.d.lead}${r.yd}`));
+        } else {
+          p.append(document.createTextNode("证型："), el("span", "zx", r.zx), document.createTextNode("。"));
+        }
+        p.append(el("span", "ask", ask));
+        return p;
+      }
+
+      function buildCard(q) {
+        const card = el("article", "q-card");
+        card.dataset.id = q.id;
+        const top = el("div", "q-top");
+        top.append(el("span", "q-no num", String(q.no)), el("span", "q-type", TYPE_NAME[q.type]));
+        const opts = el("div", "q-options");
+        opts.setAttribute("role", "group");
+        const buttons = getOptions(q).map((key) => {
+          const b = el("button", "opt");
+          b.type = "button";
+          b.dataset.key = key;
+          const text = el("span", "opt-text");
+          optionParts(q, key).forEach((part, idx) => {
+            if (idx) text.append(el("span", "bar", "｜"));
+            text.append(el("span", part.cls, part.text));
+          });
+          b.append(el("span", "opt-letter"), text, el("span", "opt-mark"));
+          b.addEventListener("click", () => choose(q, key));
+          opts.append(b);
+          return b;
+        });
+        buttons.forEach((b, i) => { b.querySelector(".opt-letter").textContent = "ABCDE"[i]; });
+        const feedback = el("div", "q-feedback");
+        feedback.hidden = true;
+        feedback.setAttribute("aria-live", "polite");
+
+        // 答后展开：附注 + 本病全部证型对照
+        const reveal = el("div", "q-reveal");
+        reveal.hidden = true;
+        const row = q.d.rows[q.i];
+        if (row.note) {
+          const note = el("p", "q-note");
+          note.append(el("b", "", "附注："), document.createTextNode(row.note));
+          reveal.append(note);
+        }
+        const details = el("details", "compare");
+        const summary = el("summary");
+        summary.innerHTML = `${ICON.chev}<span>${q.d.name} 全部 ${q.d.rows.length} 证对照</span>`;
+        details.append(summary);
+        const ul = el("ul");
+        q.d.rows.forEach((rr, i) => {
+          const li = el("li", i === q.i ? "current" : "");
+          const main = el("div", "c-main");
+          main.append(el("b", "", rr.zx));
+          [rr.zf, rr.fang].filter(Boolean).forEach((t) => main.append(el("span", "bar", "｜"), el("span", "", t)));
+          li.append(main);
+          if (rr.yd) li.append(el("div", "c-yd", rr.yd));
+          ul.append(li);
+        });
+        details.append(ul);
+        reveal.append(details);
+
+        card.append(top, buildStem(q), opts, feedback, reveal);
+        cardRefs.set(q.id, { card, buttons, feedback, reveal });
+        paint(q);
+        return card;
+      }
+
+      function paint(q) {
+        const ref = cardRefs.get(q.id);
+        if (!ref) return;
+        const a = state.answers.get(q.id) || { sel: null, status: "pending" };
+        const show = state.mode === "instant" ? a.status !== "pending" : state.submitted && a.status !== "pending";
+        ref.card.classList.toggle("is-correct", show && a.status === "correct");
+        ref.card.classList.toggle("is-wrong", show && a.status === "incorrect");
+        let keyLetter = "";
+        ref.buttons.forEach((b, i) => {
+          const key = b.dataset.key;
+          const isSel = a.sel === key;
+          const isKey = q.key === key;
+          if (isKey) keyLetter = "ABCDE"[i];
+          b.classList.remove("selected", "right", "wrong", "key");
+          let mark = "";
+          if (show) {
+            if (isSel && isKey) { b.classList.add("right"); mark = ICON.check; }
+            else if (isSel) { b.classList.add("wrong"); mark = ICON.cross; }
+            else if (isKey) { b.classList.add("key"); mark = ICON.check; }
+          } else if (isSel) {
+            b.classList.add("selected");
+          }
+          b.querySelector(".opt-mark").innerHTML = mark;
+          b.setAttribute("aria-pressed", String(isSel));
+        });
+        ref.reveal.hidden = !show;
+        if (show) {
+          const ok = a.status === "correct";
+          ref.feedback.hidden = false;
+          ref.feedback.className = `q-feedback ${ok ? "ok" : "bad"}`;
+          ref.feedback.textContent = ok ? "回答正确" : a.sel ? `回答错误，正确答案是 ${keyLetter}` : `未作答，正确答案是 ${keyLetter}`;
+        } else {
+          ref.feedback.hidden = true;
+          ref.feedback.textContent = "";
+        }
+      }
+
+      function renderQuestions() {
+        const box = $("questions");
+        box.innerHTML = "";
+        cardRefs.clear();
+        const groups = visibleGroups();
+        if (!groups.length) {
+          box.append(el("p", "empty", "当前范围没有题目。"));
+          return;
+        }
+        const multi = groups.length > 1 || state.retry.length;
+        groups.forEach((g) => {
+          if (multi) {
+            const head = el("div", "sec-head");
+            const h = el("h2");
+            h.append(el("span", "sec-chapter", g.d.chapter.title), document.createTextNode(g.d.name));
+            head.append(h, el("span", "sec-count num", `${g.questions.length} 题`));
+            box.append(head);
+          }
+          g.questions.forEach((q) => box.append(buildCard(q)));
+        });
+      }
+
+      // ---------- Action bar ----------
+      function button(label, cls, onClick, extraCls = "") {
+        const b = el("button", `btn ${cls} ${extraCls}`.trim(), label);
+        b.type = "button";
+        b.addEventListener("click", onClick);
+        return b;
+      }
+      function renderActions() {
+        const info = $("actionInfo");
+        const btns = $("actionButtons");
+        info.innerHTML = "";
+        btns.innerHTML = "";
+        const t = tally(visibleQuestions());
+        $("actionBar").hidden = !t.total;
+        if (!t.total) return;
+        if (state.mode === "instant") {
+          info.append(el("strong", "", `${t.done}/${t.total}`), document.createTextNode(` 已做 · 答对 ${t.correct}`));
+          btns.append(button("重做本组", "", resetScope));
+        } else if (!state.submitted) {
+          info.append(document.createTextNode("已答 "), el("strong", "", `${t.done}/${t.total}`));
+          btns.append(button("清空", "", resetScope, "btn-secondary-xs"), button("提交测试", "btn-primary", submit));
+        } else {
+          const s = state.summary;
+          info.append(document.createTextNode("得分 "), el("strong", "", `${s.correct}/${s.total}`));
+          btns.append(button("重新作答", "", resetScope, state.wrongIds.length ? "btn-secondary-xs" : ""));
+          if (state.wrongIds.length) btns.append(button(`错题再练 (${state.wrongIds.length})`, "btn-primary", retryWrong));
+        }
+      }
+
+      // ---------- Actions ----------
+      const clearResult = () => { state.submitted = false; state.summary = null; state.wrongIds = []; };
+
+      function choose(q, key) {
+        const a = state.answers.get(q.id) || { sel: null, status: "pending" };
+        if (state.mode === "exam") {
+          const wasSubmitted = state.submitted;
+          if (wasSubmitted) clearResult();
+          a.sel = a.sel === key ? null : key;
+          a.status = "pending";
+          if (a.sel) state.answers.set(q.id, a);
+          else state.answers.delete(q.id);
+          if (wasSubmitted) refreshAll(false);
+          else { paint(q); refreshChrome(); }
+          save();
+          return;
+        }
+        a.sel = key;
+        a.status = key === q.key ? "correct" : "incorrect";
+        state.answers.set(q.id, a);
+        paint(q);
+        refreshChrome();
+        save();
+      }
+
+      function submit() {
+        const qs = visibleQuestions();
+        const unanswered = qs.filter((q) => !(state.answers.get(q.id) || {}).sel).length;
+        if (unanswered && !confirm(`还有 ${unanswered} 题未作答，确定提交吗？`)) return;
+        let correct = 0;
+        const wrong = [];
+        qs.forEach((q) => {
+          const a = state.answers.get(q.id) || { sel: null };
+          const ok = a.sel === q.key;
+          state.answers.set(q.id, { sel: a.sel, status: ok ? "correct" : "incorrect" });
+          if (ok) correct += 1;
+          else wrong.push(q.id);
+        });
+        state.submitted = true;
+        state.summary = { correct, total: qs.length };
+        state.wrongIds = wrong;
+        refreshAll(false);
+        save();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // 重做：清空作答并重新打乱选项
+      function resetScope() {
+        const qs = visibleQuestions();
+        const done = qs.filter((q) => state.answers.has(q.id)).length;
+        if (done && !confirm(`清空当前范围内 ${done} 题的作答，并重新打乱选项？`)) return;
+        qs.forEach((q) => { state.answers.delete(q.id); state.opts.delete(q.id); });
+        clearResult();
+        refreshAll(false);
+        save();
+      }
+
+      function retryWrong() {
+        if (!state.wrongIds.length) return;
+        const ids = state.wrongIds.slice();
+        ids.forEach((id) => { state.answers.delete(id); state.opts.delete(id); });
+        state.retry.push({ round: state.retry.length + 1, ids });
+        clearResult();
+        refreshAll(true);
+        save();
+      }
+
+      function goBack() {
+        state.retry.pop();
+        clearResult();
+        refreshAll(true);
+        save();
+      }
+
+      function setScope(scope) {
+        if (state.scope === scope && !state.retry.length) return;
+        state.scope = scope;
+        state.retry = [];
+        clearResult();
+        refreshAll(true);
+        save();
+      }
+
+      function setType(v) {
+        if (state.qtype === v) return;
+        state.qtype = v;
+        clearResult();
+        refreshAll(false);
+        save();
+      }
+
+      function setMode(mode) {
+        if (state.mode === mode) return;
+        state.mode = mode;
+        clearResult();
+        state.answers.forEach((a, id) => {
+          a.status = mode === "instant" ? (a.sel === QUESTIONS.get(id).key ? "correct" : "incorrect") : "pending";
+        });
+        refreshAll(false);
+        save();
+      }
+
+      function clearAll() {
+        if (!confirm("确定清除全部做题记录吗？此操作不可恢复。")) return;
+        state.answers.clear();
+        state.opts.clear();
+        state.retry = [];
+        clearResult();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        refreshAll(false);
+        closeDrawer();
+      }
+
+      function refreshChrome() {
+        renderHeader();
+        renderToc();
+        renderScope();
+        renderActions();
+      }
+      function refreshAll(scrollTop) {
+        renderQuestions();
+        refreshChrome();
+        save(); // 新生成的选项顺序立即保存，刷新后保持一致
+        if (scrollTop) window.scrollTo({ top: 0 });
+      }
+
+      // ---------- Drawer ----------
+      const openBtn = $("openDrawer");
+      function openDrawer() {
+        document.body.classList.add("drawer-open");
+        openBtn.setAttribute("aria-expanded", "true");
+        const current = $("toc").querySelector('[aria-current="true"]');
+        if (current) current.scrollIntoView({ block: "center" });
+        $("closeDrawer").focus();
+      }
+      function closeDrawer() {
+        if (!document.body.classList.contains("drawer-open")) return;
+        document.body.classList.remove("drawer-open");
+        openBtn.setAttribute("aria-expanded", "false");
+      }
+      openBtn.addEventListener("click", openDrawer);
+      $("closeDrawer").addEventListener("click", closeDrawer);
+      $("backdrop").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+      $("clearAll").addEventListener("click", clearAll);
+      $("modeSwitch").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+
+      const header = $("appHeader");
+      const syncHeader = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+      if ("ResizeObserver" in window) new ResizeObserver(syncHeader).observe(header);
+      syncHeader();
+
+      // 页面隐藏/关闭前再存一次，防止移动端切后台丢失
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
+      window.addEventListener("pagehide", save);
+
+      load();
+      refreshAll(false);
+    })();
+  </script>
+</body>
+</html>

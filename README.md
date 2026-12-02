@@ -15,6 +15,8 @@
 ## 目录
 - `index.html`：主页面与题库数据（嵌入式 JSON）。
 - `gushang.html`：中医骨伤科学刷题页（160 道选择题 + 3 道主观题，适配手机，在线地址 https://proton1917.github.io/pathology-quiz/gushang.html ）。
+- `fuke.html`：中医妇科学理法方药速记（26 病 202 题：由症辨证选「证型｜治法｜代表方」、由证选「治法｜代表方」，在线地址 https://proton1917.github.io/pathology-quiz/fuke.html ）。
+- `tools/fuke_source.py` + `tools/build_fuke_data.py`：妇科证型表整理稿与构建脚本（逐字段回查 PDF 原文，`--update` 写回 `fuke.html`）。
 - `tools/build_gushang_data.py`：从 `中医骨伤科学-作业与考试.json` 重新生成 `gushang.html` 内嵌题库（`--update` 写回）。
 - `P22ILFf.md`：实验诊断单元测试题源文件。
 - `index.html.broken`：先前出问题的备份（可忽略）。
